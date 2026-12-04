@@ -2,11 +2,9 @@
 
 <img src="docs/images/banner.jpg" width="100%" alt="졸음 가드 배너" />
 
-# AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스
+# AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 서비스
 
-### 졸음 가드
-
-스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 **운전자의 졸음 감지**<br/>
+> 스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 **운전자의 졸음 감지**<br/>
 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 **졸음운전 사고 예방**<br/>
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?style=flat-square&logo=flutter&logoColor=white)
@@ -15,18 +13,17 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
 <br>
 ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-4264D2?style=flat-square&logo=googlegemini&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D0E?style=flat-square&logo=railway&logoColor=white)
 
 [배포 사이트](https://sleepdetector-production-aecd7971.up.railway.app) · [API 문서](https://sleepdetector-production-aecd7971.up.railway.app/docs) · [서버 README](sleep_detector_api/README.md) · [앱 README](sleep_detector_app/README.md) · [노트북 README](notebooks/README.md)
 
----
 </div>
 
-| 항목 | 내용                                          |
-| --- |---------------------------------------------|
-| 개발 기간 | 2026.10.12 \~ 2026.11.26 (6주)               |
+| 항목 | 내용 |
+| --- | --- |
+| 개발 기간 | 2026.10.12 \~ 2026.11.26 (6주) |
 | 과정 | 메가스터디 교육 그룹 · 빅데이터 기반 AI 활용 앱 & 웹 개발자 (풀스택) |
 
 ## ℹ️ 프로젝트 소개
@@ -240,34 +237,34 @@ flowchart LR
 | 구분 | 기술 |
 | --- | --- |
 | 기사 앱 | ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?style=flat-square&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white) · ML Kit Face Detection · flutter_tts · speech_to_text · 카카오맵 WebView |
-| API 서버 | ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) · MediaPipe Face Landmarker · JWT |
+| API 서버 | ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-4264D2?style=flat-square&logo=opencv&logoColor=white) · MediaPipe Face Landmarker · JWT |
 | 인증 | ![Firebase](https://img.shields.io/badge/Firebase-Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black) · 구글 로그인 (id_token 검증) · 이메일 가입 (Argon2 해시) · Gmail SMTP 인증 메일 |
 | 데이터베이스 | ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white) ![ChromaDB](https://img.shields.io/badge/ChromaDB-4264D2?style=flat-square) |
-| AI 모델 | ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
+| AI 모델 | ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-4264D2?style=flat-square&logo=googlegemini&logoColor=white) · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
 | 관리자 웹 | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) (`admin.html` · `api.js`) |
 | 외부 API · 데이터 | 카카오모빌리티 길찾기 · 공공데이터 졸음쉼터 · AI-Hub · MRL · 국가법령정보센터 |
-| 협업 · 배포 | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D0E?style=flat-square&logo=railway&logoColor=white) ![Weights & Biases](https://img.shields.io/badge/W%26B-FFBE00?style=flat-square&logo=weightsandbiases&logoColor=black) ![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white) ![Slack](https://img.shields.io/badge/Slack-4A154B?style=flat-square&logo=slack&logoColor=white) |
+| 협업 · 배포 | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D0E?style=flat-square&logo=railway&logoColor=white) ![Weights & Biases](https://img.shields.io/badge/W%26B-FFBE00?style=flat-square&logo=weightsandbiases&logoColor=black) ![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white) ![Slack](https://img.shields.io/badge/Slack-4264D2?style=flat-square&logo=slack&logoColor=white) |
 
 ## ℹ️ 성능 평가 (KPI)
 
-| KPI           | 목표 | 결과                                         | 판정       |
-|---------------| --- |--------------------------------------------|----------|
-| 1️⃣ 눈 판정 정확도  | 판정 방식 비교 후 채택 · 진짜 졸음 오취소 0건 | CNN (548) 반쯤 감은 눈 포함 **94.2%** · 오취소 0/159 | ✅ 달성     |
-| 2️⃣ 경고 지연 시간  | 졸음 의심 ⇒ 경고 0.5초 이내 | 평균 **0.21초** · 최대 0.26초 (20/20)            | ✅ 달성     |
-| 3️⃣ 단계 전환 정확도 | 필수 시나리오 12개 전부 통과 | **12/12** (+ 추가 16개 통과)                    | ✅ 달성     |
-| 4️⃣ RAG 도입 효과 | 지어낸 조문 0건 · 정답률 향상 | 정답률 16% ⇒ **94%** · 지어낸 조항 26 ⇒ **0**      | ✅ 달성     |
-| 5️⃣ 음성 인식     | 주행 소음 속 90% 이상 | 조용한 곳 **95%** · 주행 소음 **67%**              | ⚠️ 일부 미달 |
-| 6️⃣ 서버 전송량    | 1초마다 전송 대비 90% 감소 | 1,800장 ⇒ 180장 · 81.4MB ⇒ 8.1MB (**90% ↓**) | ✅ 달성     |
+| KPI | 목표 | 결과 | 판정 |
+| --- | --- | --- | --- |
+| 1️⃣ 눈 판정 정확도 | 판정 방식 비교 후 채택 · 진짜 졸음 오취소 0건 | CNN (548) 반쯤 감은 눈 포함 **94.2%** · 오취소 0/159 | ✅ 달성 |
+| 2️⃣ 경고 지연 시간 | 졸음 의심 ⇒ 경고 0.5초 이내 | 평균 **0.21초** · 최대 0.26초 (20/20) | ✅ 달성 |
+| 3️⃣ 단계 전환 정확도 | 필수 시나리오 12개 전부 통과 | **12/12** (+ 추가 16개 통과) | ✅ 달성 |
+| 4️⃣ RAG 도입 효과 | 지어낸 조문 0건 · 정답률 향상 | 정답률 16% ⇒ **94%** · 지어낸 조항 26 ⇒ **0** | ✅ 달성 |
+| 5️⃣ 음성 인식 | 주행 소음 속 90% 이상 | 조용한 곳 **95%** · 주행 소음 **67%** | ⚠️ 일부 미달 |
+| 6️⃣ 서버 전송량 | 1초마다 전송 대비 90% 감소 | 1,800장 ⇒ 180장 · 81.4MB ⇒ 8.1MB (**90% ↓**) | ✅ 달성 |
 
 <details>
 <summary><b>1️⃣ 눈 판정 정확도</b></summary>
 
-| 판정 방식                     | 완전히 감음 | 반쯤 감은 눈 포함 |
-|---------------------------| --- | --- |
-| 앱 EAR (0.2 미만)            | 71.1% | 64.9% |
-| 앱 ML Kit (0.4 미만)         | 100% | 88.8% |
-| 서버 EAR (0.23 미만)          | 100% | 89.6% |
-| CNN (MRL)                 | 100% | 90.1% |
+| 판정 방식 | 완전히 감음 | 반쯤 감은 눈 포함 |
+| --- | --- | --- |
+| 앱 EAR (0.2 미만) | 71.1% | 64.9% |
+| 앱 ML Kit (0.4 미만) | 100% | 88.8% |
+| 서버 EAR (0.23 미만) | 100% | 89.6% |
+| CNN (MRL) | 100% | 90.1% |
 | **CNN (AI-Hub 548) · 채택** | **100%** | **94.2%** |
 
 ```mermaid
@@ -499,7 +496,7 @@ sleep_detector/
 
 ## ℹ️ 개발 과정
 
-### 요구사항
+### 1️⃣ 요구사항
 
 | ID | 영역 | 기능 요구사항 | 우선 |
 | --- | --- | --- | --- |
@@ -517,7 +514,7 @@ sleep_detector/
 - P0 필수 · P1 차별점 · P2 부가 ⇒ **전부 구현**
 - 비기능 요구사항: 정확성 · 성능 · 신뢰성 · 사용성 · 효율성 ⇒ KPI 1️⃣ \~ 6️⃣으로 검증 · 보안 (사진 즉시 삭제 · JWT · 해시) · 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영
 
-### 주요 결정
+### 2️⃣ 주요 결정
 
 ```mermaid
 %%{init: {
@@ -534,7 +531,7 @@ flowchart LR
     class T1,T2,T3,T4,T5,T6,T7 gray
 ```
 
-### 브랜치 전략 · 배포
+### 3️⃣ 브랜치 전략 · 배포
 
 ```mermaid
 %%{init: {
@@ -553,14 +550,22 @@ flowchart LR
     M["<b>main</b><br/><small>박은비 병합</small>"]
     RW["<b>Railway</b><br/><small>자동 빌드 · 배포</small>"]
     A & B & C & D --> M --> RW
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef mint fill:#d8e8de,stroke:#2c523a,stroke-width:1.5px,color:#2c523a
+    classDef sky fill:#cde2f7,stroke:#224f7a,stroke-width:1.5px,color:#224f7a
+    classDef lavender fill:#e4d8f0,stroke:#553873,stroke-width:1.5px,color:#553873
+    classDef sand fill:#f3e2b3,stroke:#6e5318,stroke-width:1.5px,color:#6e5318
+    classDef pink fill:#f6d8e4,stroke:#7d3b56,stroke-width:1.5px,color:#7d3b56
     classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
-    class A,B,C,D gray
-    class M,RW blue
+    class A mint
+    class B sky
+    class C lavender
+    class D sand
+    class M pink
+    class RW blue
 ```
 
 <details>
-<summary><b>🫂 협업 규칙</b></summary>
+<summary><b>📁 협업 규칙</b></summary>
 
 | 항목 | 규칙 |
 | --- | --- |
@@ -576,22 +581,22 @@ flowchart LR
 
 ## ℹ️ 팀원
 
-| 프로필                                                               | 이름 | 브랜치 | 담당 업무                                                               |
-|-------------------------------------------------------------------| --- | --- |---------------------------------------------------------------------|
-| <a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png" width="50" /></a> | [**박은비**](https://github.com/eunbipark0223-max) (PM) | `main` | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
-| <a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png" width="50" /></a>  | [**김세호**](https://github.com/ccanna95168-hash) | `a-face` | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙                   |
-| <a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png" width="50" /></a> | [**장수연**](https://github.com/syeonris72) | `b-llm` | EDA · CNN 학습 및 실험 · LLM · RAG · 규정 안내 챗봇 · 음성 퀴즈 출제 및 채점 · 졸음쉼터 지도  |
-| <a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png" width="50" /></a> | [**전지혜**](https://github.com/jihye-jeon2) | `c-app` | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신                        |
-| <a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png" width="50" /></a> | [**권덕윤**](https://github.com/dukyoon13) | `d-admin` | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버                      |
+| 프로필 | 이름 | 브랜치 | 담당 업무 |
+| --- | --- | --- | --- |
+| <a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png" width="50" /></a> | [**박은비**](https://github.com/eunbipark0223-max) (PM) | `main` (핑크 `#7d3b56`) | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
+| <a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png" width="50" /></a> | [**김세호**](https://github.com/ccanna95168-hash) | `a-face` (그린 `#2c523a`) | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
+| <a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png" width="50" /></a> | [**장수연**](https://github.com/syeonris72) | `b-llm` (블루 `#224f7a`) | EDA · CNN 학습 및 실험 · LLM · RAG · 규정 안내 챗봇 · 음성 퀴즈 출제 및 채점 · 졸음쉼터 지도 |
+| <a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png" width="50" /></a> | [**전지혜**](https://github.com/jihye-jeon2) | `c-app` (퍼플 `#553873`) | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
+| <a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png" width="50" /></a> | [**권덕윤**](https://github.com/dukyoon13) | `d-admin` (옐로우 `#6e5318`) | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
 
 ## ℹ️ 한계 및 향후 개선
 
 | 영역 | 한계 | 현재 대응 | 향후 개선 |
 | --- | --- | --- | --- |
 | 감지 | 시선만 아래 · 선글라스 | 고개 숙임 규칙 일부 보완 · 선글라스 미해결 | 외장 IR 카메라 선택 사양 연동 |
-|  | 야간 · 역광 (적외선 없음) | 야간 미검증 | 야간 · 저조도 컬러 영상 수집 후 재학습 |
-|  | 정면 위주 감지 | 카메라 확인 음성 안내 | 실제 차량 거치 각도 반영 |
-|  | 반쯤 감은 눈 | 10초마다 1장 서버 판정 | 뜸 · 반쯤 · 감음 3분류 학습 |
+| | 야간 · 역광 (적외선 없음) | 야간 미검증 | 야간 · 저조도 컬러 영상 수집 후 재학습 |
+| | 정면 위주 감지 | 카메라 확인 음성 안내 | 실제 차량 거치 각도 반영 |
+| | 반쯤 감은 눈 | 10초마다 1장 서버 판정 | 뜸 · 반쯤 · 감음 3분류 학습 |
 | 검증 | 실제 차량 촬영 · 시험 불가 | 팀원 실제 사진 · 영상 활용 | 실차 촬영 ⇒ 학습 ⇒ 시연 |
 | 운영 | 정차 GPS 미확인 | 기사 확인 + 서버 시각 검사 | GPS 속도 0 확인 뒤 휴식 인정 |
 | 음성 | 주행 소음 인식 67% | 기준 70% · 다시 듣기 · 따라 말하기만 | 소음 환경 추가 시험 · 기준 재설계 |
