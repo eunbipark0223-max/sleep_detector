@@ -7,23 +7,23 @@
 > 스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 **운전자의 졸음 감지**<br/>
 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 **졸음운전 사고 예방**<br/>
 
-![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.44-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=02569B)
+![Python](https://img.shields.io/badge/Python-3.11-555555?style=flat-square&logo=python&logoColor=white&labelColor=3776AB)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-555555?style=flat-square&logo=fastapi&logoColor=white&labelColor=009688)
+![MySQL](https://img.shields.io/badge/MySQL-8-555555?style=flat-square&logo=mysql&logoColor=white&labelColor=4479A1)
 <br>
-![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-4264D2?style=flat-square&logo=googlegemini&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D0E?style=flat-square&logo=railway&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C)
+![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=4264D2)
+![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28)
+![Railway](https://img.shields.io/badge/Railway-Deploy-555555?style=flat-square&logo=railway&logoColor=white&labelColor=222222)
 
 [배포 사이트](https://sleepdetector-production-aecd7971.up.railway.app) · [API 문서](https://sleepdetector-production-aecd7971.up.railway.app/docs) · [서버 README](sleep_detector_api/README.md) · [앱 README](sleep_detector_app/README.md) · [노트북 README](notebooks/README.md)
 
 </div>
 
-| 항목 | 내용 |
-| --- | --- |
-| 개발 기간 | 2026.10.12 \~ 2026.11.26 (6주) |
+| 항목 | 내용                                          |
+| --- |---------------------------------------------|
+| 개발 기간 | 2026.10.12 \~ 2026.11.26 (6주)               |
 | 과정 | 메가스터디 교육 그룹 · 빅데이터 기반 AI 활용 앱 & 웹 개발자 (풀스택) |
 
 ## ℹ️ 프로젝트 소개
@@ -209,7 +209,8 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#8599b1',
+    'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -236,14 +237,14 @@ flowchart LR
 
 | 구분 | 기술 |
 | --- | --- |
-| 기사 앱 | ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?style=flat-square&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white) · ML Kit Face Detection · flutter_tts · speech_to_text · 카카오맵 WebView |
-| API 서버 | ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-4264D2?style=flat-square&logo=opencv&logoColor=white) · MediaPipe Face Landmarker · JWT |
-| 인증 | ![Firebase](https://img.shields.io/badge/Firebase-Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black) · 구글 로그인 (id_token 검증) · 이메일 가입 (Argon2 해시) · Gmail SMTP 인증 메일 |
-| 데이터베이스 | ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white) ![ChromaDB](https://img.shields.io/badge/ChromaDB-4264D2?style=flat-square) |
-| AI 모델 | ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-4264D2?style=flat-square&logo=googlegemini&logoColor=white) · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
-| 관리자 웹 | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) (`admin.html` · `api.js`) |
-| 외부 API · 데이터 | 카카오모빌리티 길찾기 · 공공데이터 졸음쉼터 · AI-Hub · MRL · 국가법령정보센터 |
-| 협업 · 배포 | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D0E?style=flat-square&logo=railway&logoColor=white) ![Weights & Biases](https://img.shields.io/badge/W%26B-FFBE00?style=flat-square&logo=weightsandbiases&logoColor=black) ![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white) ![Slack](https://img.shields.io/badge/Slack-4264D2?style=flat-square&logo=slack&logoColor=white) |
+| 기사 앱 | ![Flutter](https://img.shields.io/badge/Flutter-3.44-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=02569B) ![Dart](https://img.shields.io/badge/Dart-SDK-555555?style=flat-square&logo=dart&logoColor=white&labelColor=0175C2) ![ML Kit](https://img.shields.io/badge/ML%20Kit-Face%20Detection-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![flutter_tts](https://img.shields.io/badge/flutter__tts-TTS-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=0277BD) ![speech_to_text](https://img.shields.io/badge/speech__to__text-STT-555555?style=flat-square&logo=dart&logoColor=white&labelColor=1565C0) ![Kakao Map](https://img.shields.io/badge/Kakao%20Map-WebView-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00) |
+| API 서버 | ![Python](https://img.shields.io/badge/Python-3.11-555555?style=flat-square&logo=python&logoColor=white&labelColor=3776AB) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-555555?style=flat-square&logo=fastapi&logoColor=white&labelColor=009688) ![OpenCV](https://img.shields.io/badge/OpenCV-Vision-555555?style=flat-square&logo=opencv&logoColor=white&labelColor=5C3EE8) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7) ![JWT](https://img.shields.io/badge/JWT-Auth-555555?style=flat-square&logo=jsonwebtokens&logoColor=white&labelColor=222222) |
+| 인증 | ![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28) ![Google](https://img.shields.io/badge/Google-OAuth%20%2F%20id__token-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![Argon2](https://img.shields.io/badge/Argon2-Password%20Hash-555555?style=flat-square&labelColor=2B2D42) ![Gmail SMTP](https://img.shields.io/badge/Gmail-SMTP-555555?style=flat-square&logo=gmail&logoColor=white&labelColor=EA4335) |
+| 데이터베이스 | ![MySQL](https://img.shields.io/badge/MySQL-8-555555?style=flat-square&logo=mysql&logoColor=white&labelColor=4479A1) ![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20DB-555555?style=flat-square&labelColor=4264D2) |
+| AI 모델 | ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C) ![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=4264D2) ![Colab](https://img.shields.io/badge/Colab-T4-555555?style=flat-square&logo=googlecolab&logoColor=black&labelColor=F9AB00) ![Gemini 3.5 flash-lite](https://img.shields.io/badge/Gemini%203.5-flash--lite-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=0288D1) ![gemini-embedding-2](https://img.shields.io/badge/gemini--embedding--2-Embedding-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=00897B) |
+| 관리자 웹 | ![HTML5](https://img.shields.io/badge/HTML5-Web-555555?style=flat-square&logo=html5&logoColor=white&labelColor=E34F26) ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-555555?style=flat-square&logo=javascript&logoColor=black&labelColor=F7DF1E) (`admin.html` · `api.js`) |
+| 외부 API · 데이터 | ![Kakao Mobility](https://img.shields.io/badge/Kakao%20Mobility-길찾기%20API-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00) ![공공데이터포털](https://img.shields.io/badge/공공데이터-졸음쉼터-555555?style=flat-square&labelColor=0052A4) ![AI-Hub](https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&labelColor=1E40AF) ![MRL](https://img.shields.io/badge/MRL-Eye%20Dataset-555555?style=flat-square&labelColor=334155) ![국가법령정보센터](https://img.shields.io/badge/국가법령정보센터-법령%20데이터-555555?style=flat-square&labelColor=0F766E) |
+| 협업 · 배포 | ![GitHub](https://img.shields.io/badge/GitHub-Repo-555555?style=flat-square&logo=github&logoColor=white&labelColor=181717) ![Railway](https://img.shields.io/badge/Railway-Deploy-555555?style=flat-square&logo=railway&logoColor=white&labelColor=222222) ![Weights & Biases](https://img.shields.io/badge/W%26B-Experiment-555555?style=flat-square&logo=weightsandbiases&logoColor=black&labelColor=FFBE00) ![Notion](https://img.shields.io/badge/Notion-Docs-555555?style=flat-square&logo=notion&logoColor=white&labelColor=111111) ![Slack](https://img.shields.io/badge/Slack-Chat-555555?style=flat-square&logo=slack&logoColor=white&labelColor=4264D2) |
 
 ## ℹ️ 성능 평가 (KPI)
 
@@ -583,11 +584,11 @@ flowchart LR
 
 | 프로필 | 이름 | 브랜치 | 담당 업무 |
 | --- | --- | --- | --- |
-| <a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png" width="50" /></a> | [**박은비**](https://github.com/eunbipark0223-max) (PM) | `main` (핑크 `#7d3b56`) | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
-| <a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png" width="50" /></a> | [**김세호**](https://github.com/ccanna95168-hash) | `a-face` (그린 `#2c523a`) | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
-| <a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png" width="50" /></a> | [**장수연**](https://github.com/syeonris72) | `b-llm` (블루 `#224f7a`) | EDA · CNN 학습 및 실험 · LLM · RAG · 규정 안내 챗봇 · 음성 퀴즈 출제 및 채점 · 졸음쉼터 지도 |
-| <a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png" width="50" /></a> | [**전지혜**](https://github.com/jihye-jeon2) | `c-app` (퍼플 `#553873`) | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
-| <a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png" width="50" /></a> | [**권덕윤**](https://github.com/dukyoon13) | `d-admin` (옐로우 `#6e5318`) | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
+| <a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png" width="50" /></a> | [**박은비**](https://github.com/eunbipark0223-max) (PM) | `main` | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
+| <a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png" width="50" /></a> | [**김세호**](https://github.com/ccanna95168-hash) | `a-face` | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
+| <a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png" width="50" /></a> | [**장수연**](https://github.com/syeonris72) | `b-llm` | EDA · CNN 학습 및 실험 · LLM · RAG · 규정 안내 챗봇 · 음성 퀴즈 출제 및 채점 · 졸음쉼터 지도 |
+| <a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png" width="50" /></a> | [**전지혜**](https://github.com/jihye-jeon2) | `c-app` | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
+| <a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png" width="50" /></a> | [**권덕윤**](https://github.com/dukyoon13) | `d-admin` | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
 
 ## ℹ️ 한계 및 향후 개선
 
