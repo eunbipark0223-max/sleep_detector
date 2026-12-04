@@ -372,7 +372,7 @@ xychart-beta
 | `graceAfterWarningSec` | 10초 | 경고 뒤 재의심 유예 |
 | `pingSec` | 30초 | 서버 상태 전송 (서버 `PING_SEC`과 동일) |
 | `headBaseSec` · `headUpResetSec` | 60초 · 0.5초 | 평소 고개 각도 기준 구간 · 이만큼 계속 들어야 숙임 시간 초기화 |
-| `useContourEar` · `earClosed` · `minEyeWidthPx` | false · 0.2 · 20px | 폰 EAR (ML Kit 윤곽) 미사용 (KPI ① 균형 71.1%) · 켜면 쓸 기준 · 최소 눈 폭 |
+| `useContourEar` · `earClosed` · `minEyeWidthPx` | false · 0.2 · 20px | 폰 EAR (ML Kit 윤곽) 미사용 (KPI 1️⃣ 균형 71.1%) · 켜면 쓸 기준 · 최소 눈 폭 |
 | `baseUrl` | `http://10.0.2.2:8000` | 서버 주소 (`--dart-define=API_BASE_URL`로 변경) |
 
 </details>
@@ -405,7 +405,7 @@ xychart-beta
 | 반쯤 감은 눈 확인 | `POST /detect` | 눈 뜬 동안 10초마다 사진 1장 |
 | 연결 끊김 | — | [다시 시도] 창 + 음성 안내 · [이어서 운행]으로 경고 · 휴식 복원 |
 
-- 성능: 경고 지연 평균 **0.21초** (KPI ②) · 서버 전송량 **90% 감소** (KPI ⑥) ⇒ [전체 README](../README.md)
+- 성능: 경고 지연 평균 **0.21초** (KPI 2️⃣) · 서버 전송량 **90% 감소** (KPI 6️⃣) ⇒ [전체 README](../README.md)
 
 ## ℹ️ 음성 (TTS · STT)
 
@@ -491,8 +491,8 @@ xychart-beta
 | 시험용 도구 (`lib/tools/`) | 용도 | 담당 브랜치 |
 | --- | --- | --- |
 | `eye_live_main.dart` | 실시간 눈 판정 확인 | 김세호 · `a-face` |
-| `eye_measure_main.dart` | 사진 여러 장 ML Kit 측정 (KPI ①) | 김세호 · `a-face` |
-| `stt_test_main.dart` | 음성 퀴즈 STT 인식률 시험 · 따라 말하기 100문장 모드 (KPI ⑤) | 박은비 · `main` |
+| `eye_measure_main.dart` | 사진 여러 장 ML Kit 측정 (KPI 1️⃣) | 김세호 · `a-face` |
+| `stt_test_main.dart` | 음성 퀴즈 STT 인식률 시험 · 따라 말하기 100문장 모드 (KPI 5️⃣) | 박은비 · `main` |
 | `quiz_preview_main.dart` | 음성 퀴즈 화면 미리보기 | 박은비 · `main` |
 | `map_preview_main.dart` | 졸음쉼터 지도 미리보기 | 장수연 · `b-llm` |
 
