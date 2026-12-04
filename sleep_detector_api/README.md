@@ -1,29 +1,26 @@
 <div align="center">
 
-# 🖥️ 졸음 가드 서버
+# AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 백엔드 API
 
-**sleep_detector_api · FastAPI**
+> 졸음 의심 사진 2차 확인 · 경고 단계 결정 · AI 관리자 보고서 생성<br/>
+관리자 웹 · 규정 도우미 챗봇 · 음성 퀴즈 채점 · 졸음쉼터 도로 거리 · 이메일 인증<br/>
 
-졸음 의심 사진 2차 확인 · 경고 단계 결정 · AI 관리자 보고서 생성<br/>
-관리자 웹 · 규정 도우미 챗봇 · 음성 퀴즈 채점 · 졸음쉼터 도로 거리 · 이메일 인증
+![Python](https://img.shields.io/badge/Python-3.11-555555?style=flat-square&logo=python&logoColor=white&labelColor=3776AB)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-555555?style=flat-square&logo=fastapi&logoColor=white&labelColor=009688)
+![MySQL](https://img.shields.io/badge/MySQL-8-555555?style=flat-square&logo=mysql&logoColor=white&labelColor=4479A1)
+![PyTorch](https://img.shields.io/badge/PyTorch-CPU-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C)
+<br>
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7)
+![Gemini](https://img.shields.io/badge/Gemini-3.5%20flash--lite-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=4264D2)
+![Railway](https://img.shields.io/badge/Railway-Deploy-555555?style=flat-square&logo=railway&logoColor=white&labelColor=222222)
 
-<br/>
-
-![Python](https://img.shields.io/badge/Python-3.11-2C3E80?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-2C3E80?style=flat-square&logo=fastapi&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8-2C3E80?style=flat-square&logo=mysql&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-CPU-2C3E80?style=flat-square&logo=pytorch&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-2C3E80?style=flat-square&logo=google&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-3.5%20flash--lite-2C3E80?style=flat-square&logo=googlegemini&logoColor=white)
-![Railway](https://img.shields.io/badge/Railway-Deploy-2C3E80?style=flat-square&logo=railway&logoColor=white)
-
-[🏠 전체 README](../README.md) · [📱 앱 README](../sleep_detector_app/README.md) · [📓 노트북 README](../notebooks/README.md) · [📄 Swagger](https://sleepdetector-production-aecd7971.up.railway.app/docs)
+[전체 README](../README.md) · [앱 README](../sleep_detector_app/README.md) · [노트북 README](../notebooks/README.md) · [Swagger](https://sleepdetector-production-aecd7971.up.railway.app/docs)
 
 </div>
 
-## 🚀 실행 환경
+## ℹ️ 실행 환경
 
-### 사전 요구사항
+### 1️⃣ 사전 요구사항
 
 | 항목 | 내용 |
 | --- | --- |
@@ -33,7 +30,7 @@
 | 메일 | 메일 전용 구글 계정 + 앱 비밀번호 (Gmail SMTP) |
 | 모델 파일 | `ml_models/eye_cnn_548.pt` · `face_landmarker.task` (저장소 포함 · CNN 모델 없으면 EAR만으로 판정) |
 
-### 설치 및 실행
+### 2️⃣ 설치 및 실행
 
 ```mermaid
 %%{init: {
@@ -73,7 +70,7 @@ python main.py
 - 서버 시작 시: 눈 판정 모델 · RAG 색인 미리 준비 · 졸음 확정 사진 30일 정리 (시작 때 1번 + 24시간마다)
 
 <details>
-<summary><b>📦 주요 패키지 (<code>requirements.txt</code>)</b></summary>
+<summary><b>📁 주요 패키지 (<code>requirements.txt</code>)</b></summary>
 
 | 구분 | 패키지 |
 | --- | --- |
@@ -92,7 +89,7 @@ python main.py
 </details>
 
 <details>
-<summary><b>🔑 환경 변수 (<code>.env</code>)</b></summary>
+<summary><b>📁 환경 변수 (<code>.env</code>)</b></summary>
 
 | 변수 | 필수 | 설명 |
 | --- | --- | --- |
@@ -122,7 +119,7 @@ python main.py
 
 </details>
 
-## 🗄️ 데이터베이스
+## ℹ️ 데이터베이스
 
 ```sql
 CREATE DATABASE sleep_detector CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -174,7 +171,7 @@ erDiagram
 ```
 
 <details>
-<summary><b>📋 테이블 상세</b></summary>
+<summary><b>📁 테이블 상세</b></summary>
 
 **`users` — 기사 · 관리자 계정**
 
@@ -210,12 +207,11 @@ erDiagram
 
 </details>
 
-## 📡 API 명세
+## ℹ️ API 명세
 
-> [!NOTE]
 > 🔒 = JWT 토큰 필요 (12시간 · 운행 중 남은 시간 6시간 미만이면 `/drive/ping`이 새 토큰 발급) · 전체 형식은 `/docs`
 
-### 핵심 API · `POST /detect`
+### 1️⃣ 핵심 API · `POST /detect`
 
 ```mermaid
 %%{init: {
@@ -269,7 +265,7 @@ flowchart LR
 | `regulations` | 근거 규정 `[{title, source, content}]` (앱 [규정 보기]) |
 | `event_id` | 저장된 경고 번호 |
 
-### 전체 엔드포인트
+### 2️⃣ 전체 엔드포인트
 
 <details>
 <summary><b>🔓 기본 · 회원 가입 · 로그인</b></summary>
@@ -352,7 +348,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>📨 응답 형식 · 검증 규칙 · 오류 코드</b></summary>
+<summary><b>📁 응답 형식 · 검증 규칙 · 오류 코드</b></summary>
 
 > 응답 칸 이름 = 앱 `sleep_response.dart` · `drive_status.dart` · `sleep_event.dart` · `mock_server.py`와 팀 약속 (변경 금지) · 숫자는 서버에서 int / float 확정 후 전송
 
@@ -407,7 +403,7 @@ flowchart LR
 
 </details>
 
-### 회원 가입 · 로그인 흐름
+### 3️⃣ 회원 가입 · 로그인 흐름
 
 ```mermaid
 %%{init: {
@@ -430,7 +426,7 @@ flowchart LR
 - 전화 인증 = 시연용 (문자 대신 응답에 번호) ⇒ 실제 문자는 `send_code`에 문자 서비스 (예: 네이버 클라우드 SENS) 연결
 - 인증 기록 · 메일 횟수 = 서버 메모리 (재시작 시 초기화)
 
-### Swagger (`/docs`)
+### 4️⃣ Swagger (`/docs`)
 
 > 배포 서버 `/docs` 직접 캡처 (2026.12.04)
 
@@ -438,7 +434,7 @@ flowchart LR
 
 ![Swagger 상세](../docs/images/swagger_detail.png)
 
-## 💻 관리자 웹 (`/admin`)
+## ℹ️ 관리자 웹 (`/admin`)
 
 | 메뉴 | 내용 |
 | --- | --- |
@@ -469,25 +465,25 @@ flowchart LR
 - 공통: 10초 자동 갱신 · 새 3단계 · 퀴즈 응답 없음 시 알림 띠 · 알림음 (삐 3번) · 탭 제목 깜빡임
 - 경고 상세를 열면 미확인 ⇒ 확인 자동 변경 · 긴급 경고 먼저 정렬
 
-**로그인 · 관리자 가입**
+<div align="center">
 
-![로그인 · 가입](../docs/images/web_login.png)
+**로그인 · 관리자 가입**<br/>
+<img src="../docs/images/web_login.png" width="90%" alt="로그인 · 가입" /><br/>
 
-**홈 · 긴급 알림**
+**홈 · 긴급 알림**<br/>
+<img src="../docs/images/web_home.png" width="90%" alt="홈" /><br/>
 
-![홈](../docs/images/web_home.png)
+**졸음 경고 · AI 분석**<br/>
+<img src="../docs/images/web_detail.png" width="90%" alt="경고 상세" /><br/>
 
-**졸음 경고 · AI 분석**
+**통계 · 기사 관리 · 내 정보**<br/>
+<img src="../docs/images/web_stats.png" width="90%" alt="통계" />
 
-![경고 상세](../docs/images/web_detail.png)
+</div>
 
-**통계 · 기사 관리 · 내 정보**
+## ℹ️ 졸음 판정 및 경고
 
-![통계](../docs/images/web_stats.png)
-
-## 🚨 졸음 판정 및 경고
-
-### 서버 2차 확인 규칙
+### 1️⃣ 서버 2차 확인 규칙
 
 | 조건 | 처리 |
 | --- | --- |
@@ -522,7 +518,7 @@ flowchart LR
 - 평가 결과: 진짜 졸음 잘못 취소 **0/159** · 뜬 눈 걸러 냄 159/160 · AI-Hub 548 감은 눈 잘못 취소 0/900
 
 <details>
-<summary><b>🔍 기준값 · 반쯤 감은 눈 취소율</b></summary>
+<summary><b>📁 기준값 · 반쯤 감은 눈 취소율</b></summary>
 
 | 항목 | 내용 |
 | --- | --- |
@@ -550,7 +546,7 @@ xychart-beta horizontal
 
 </details>
 
-### 눈 사진 전처리 (`services/eye_preprocess.py`)
+### 2️⃣ 눈 사진 전처리 (`services/eye_preprocess.py`)
 
 ```mermaid
 %%{init: {
@@ -576,7 +572,7 @@ flowchart LR
 - 서버 CPU 눈 1개 약 5 \~ 13ms · 모델 파일 44.8MB
 - 같은 MediaPipe 결과로 EAR (눈 세로 ÷ 가로 비율) 함께 계산
 
-### 경고 단계 규칙
+### 3️⃣ 경고 단계 규칙
 
 | 단계 | 조건 | 서버 처리 |
 | --- | --- | --- |
@@ -590,7 +586,7 @@ flowchart LR
 - 휴게 알림 뒤 15분 안에 안 쉬면 `rest_overdue` (휴식 안 함) 기록
 - 정차 뒤 [운행 종료]해도 15분이 지나면 휴식 자동 인정
 
-### 운전 중 음성 퀴즈 (`services/voice_quiz_service.py`)
+### 4️⃣ 운전 중 음성 퀴즈 (`services/voice_quiz_service.py`)
 
 ```mermaid
 %%{init: {
@@ -628,9 +624,9 @@ flowchart LR
 - 퀴즈 통과해도 단계 유지 (회복은 휴식으로만) · 퀴즈 중에도 졸음 감지 계속
 - 문장 틀이 같은 짝 (유사도 0.92) ⇒ 22문장 재작성 · 참고 연구 Takayama & Nass (2008) · Zhang 외 (2025)
 
-## 🧠 눈 판정 모델 (CNN)
+## ℹ️ 눈 판정 모델 (CNN)
 
-### 데이터셋
+### 1️⃣ 데이터셋
 
 | 용도 | 데이터 | 대상 · 규모 |
 | --- | --- | --- |
@@ -645,7 +641,7 @@ flowchart LR
 - 피험자 중복: MRL 피험자 기준 재분할 · 548 Validation과 겹치는 피험자 학습 제외
 - 학습 사진 GitHub 미업로드 (AI-Hub 재배포 금지) · 학습 노트북 = [`notebooks/`](../notebooks/README.md)
 
-### 모델 사양
+### 2️⃣ 모델 사양
 
 | 항목 | 내용 |
 | --- | --- |
@@ -656,7 +652,7 @@ flowchart LR
 | 속도 | 서버 CPU 눈 1개 5 \~ 13ms |
 | 선정 이유 | EfficientNet-B0 · MobileNetV3와 한국인 정확도 동일 · 적외선 성능 유지 · 서버 코드 그대로 |
 
-### 개선 과정
+### 3️⃣ 개선 과정
 
 | 단계 | 학습 데이터 | 결과 |
 | --- | --- | --- |
@@ -680,11 +676,10 @@ xychart-beta
     bar [0, 0, 99.4]
 ```
 
-> [!TIP]
 > 정확도를 바꾼 것 = 모델 종류가 아닌 **한국인 · 컬러 데이터**
 
 <details>
-<summary><b>🧪 실험 관리 · 후보 선정 · 최종 검증</b></summary>
+<summary><b>📁 실험 관리 · 후보 선정 · 최종 검증</b></summary>
 
 ```mermaid
 %%{init: {
@@ -728,7 +723,7 @@ flowchart LR
 
 </details>
 
-## 🤖 AI 구성
+## ℹ️ AI 구성
 
 | 구성 | 파일 | 역할 |
 | --- | --- | --- |
@@ -746,7 +741,7 @@ flowchart LR
 | 구글 검증 | `services/firebase_verify.py` | Firebase id_token 검증 |
 | 사진 정리 | `services/photo_cleanup.py` | 오래된 경고 사진 삭제 |
 
-### 관리자 보고서 (Agent)
+### 1️⃣ 관리자 보고서 (Agent)
 
 ```mermaid
 %%{init: {
@@ -760,7 +755,7 @@ flowchart LR
 }}%%
 flowchart LR
     T["<b>템플릿 보고서 먼저 저장</b><br/><small>경고와 동시 · 숫자만 채움</small>"] --> AG["<b>Agent</b><br/><small>졸음 기록 조회 · 규정 검색 (RAG)</small>"]
-    AG --> CK{"<b>코드 검사</b><br/><small>숫자 = 기록?</small>"}
+    AG --> CK{"<b>코드 검사</b><br/><small>숫자 = 기록?</small>"]
     CK -->|예| AI["<b>AI 보고서로 교체</b>"]
     CK -->|아니오| TP["<b>템플릿 유지</b>"]
     AI & TP --> OUT["<b>관리자 웹 · 앱 운행 리포트</b>"]
@@ -779,7 +774,7 @@ flowchart LR
 | 근거 규정 | 연속 운전 기준 미만 ⇒ 도로교통법 제45조 / 이상 ⇒ 휴게시간 규정 + 제45조 |
 | 안정성 | AI 실패 · 시간 초과에도 보고서가 비지 않도록 템플릿 우선 저장 (Agent 제한 30초) |
 
-### 규정 도우미 (RAG)
+### 2️⃣ 규정 도우미 (RAG)
 
 ```mermaid
 %%{init: {
@@ -820,7 +815,7 @@ flowchart LR
 | 문서 종류 구분 · 핵심 경로 법령만 | 법령 1위 4/6 ⇒ 6/6 |
 
 <details>
-<summary><b>📚 RAG 문서 (<code>knowledge/</code> 11개)</b></summary>
+<summary><b>📁 RAG 문서 (<code>knowledge/</code> 11개)</b></summary>
 
 | 파일 | 내용 | 쓰는 곳 |
 | --- | --- | --- |
@@ -844,7 +839,7 @@ flowchart LR
 
 </details>
 
-### LLM · 프롬프트
+### 3️⃣ LLM · 프롬프트
 
 | 모델 | 결과 |
 | --- | --- |
@@ -867,7 +862,7 @@ flowchart LR
 - 주 모델 실패 시 `gemini-3.1-flash-lite`로 자동 전환
 - 답변 속 숫자를 근거 · `facts`와 대조 ⇒ 불일치 시 템플릿 교체 (`is_real = false`)
 
-## 🔐 보안 · 개인정보
+## ℹ️ 보안 · 개인정보
 
 | 데이터 | 보관 | 처리 위치 |
 | --- | --- | --- |
@@ -890,7 +885,7 @@ flowchart LR
 | 구글 로그인 | 관리자는 id_token 항상 검증 · 기사는 `FIREBASE_VERIFY` |
 
 <details>
-<summary><b>✉️ 메일 인증 구조 · 요청 제한</b></summary>
+<summary><b>📁 메일 인증 구조 · 요청 제한</b></summary>
 
 ```mermaid
 %%{init: {
@@ -917,7 +912,7 @@ flowchart LR
 
 </details>
 
-## ⚙️ 설정값 (`config.py`)
+## ℹ️ 설정값 (`config.py`)
 
 | 설정 | 값 | 설명 |
 | --- | --- | --- |
@@ -934,13 +929,12 @@ flowchart LR
 | `REPEAT_MIN_SCORE` | 0.7 | 따라 말하기 통과 기준 (KPI ⑤ 0.8 ⇒ 0.7) |
 | `ADMIN_SIGNUP_MAX_FAILS` · `LOCK_MIN` | 5번 · 10분 | 관리자 사번 알아맞히기 방지 |
 
-## 🧩 모듈별 상세
+## ℹ️ 모듈별 상세
 
-> [!NOTE]
 > 각 파일 맨 위 주석 = 담당 · 우선순위 · 하는 일 · 이름 약속 (다른 파일이 부르는 함수 이름 · JSON 칸 이름은 변경 금지)
 
 <details>
-<summary><b>🛣️ 라우터 (<code>routers/</code>) · <code>/detect</code> 처리 순서</b></summary>
+<summary><b>📁 라우터 (<code>routers/</code>) · <code>/detect</code> 처리 순서</b></summary>
 
 | 파일 | 담당 | 우선 | 내용 |
 | --- | --- | --- | --- |
@@ -973,7 +967,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>⚙️ 서비스 (<code>services/</code>)</b></summary>
+<summary><b>📁 서비스 (<code>services/</code>)</b></summary>
 
 | 파일 | 담당 | 주요 함수 | 상세 |
 | --- | --- | --- | --- |
@@ -995,7 +989,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🔑 인증 · DB · 모의 서버 · 메모리 상태</b></summary>
+<summary><b>📁 인증 · DB · 모의 서버 · 메모리 상태</b></summary>
 
 | 파일 | 내용 |
 | --- | --- |
@@ -1030,7 +1024,9 @@ flowchart LR
 
 </details>
 
-## 🧰 도구 · 배포 · 문제 해결
+## ℹ️ 도구 · 배포 · 문제 해결
+
+### 1️⃣ 도구 목록
 
 | 도구 | 용도 |
 | --- | --- |
@@ -1045,7 +1041,7 @@ flowchart LR
 | `tools/requirements-cnn.txt` | CNN 도구용 torch 설치 목록 |
 | `services/photo_cleanup.py --days 7` | 사진 정리 기준 일수 바꿔 수동 실행 (시연 · 시험용) |
 
-**🚂 배포 (Railway)**
+### 2️⃣ 배포 (Railway)
 
 - `Procfile`: `uvicorn main:app --host 0.0.0.0 --port $PORT`
 - `railpack.json`: OpenCV · MediaPipe 실행용 시스템 패키지 (libgl1 · libglib2.0-0 등)
@@ -1053,7 +1049,7 @@ flowchart LR
 - 배포 환경에 `.env`와 같은 환경 변수 등록 · `TRUST_X_REAL_IP` 자동 (접속 주소 구분)
 
 <details>
-<summary><b>🩺 자주 나는 오류</b></summary>
+<summary><b>📁 자주 나는 오류</b></summary>
 
 | 오류 | 원인 · 해결 |
 | --- | --- |
@@ -1068,7 +1064,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🛠️ 개발 중 해결한 문제</b></summary>
+<summary><b>📁 개발 중 해결한 문제</b></summary>
 
 | 문제 | 해결 |
 | --- | --- |
@@ -1086,7 +1082,7 @@ flowchart LR
 
 </details>
 
-## 📁 폴더 구조
+## ℹ️ 폴더 구조
 
 ```txt
 sleep_detector_api/
