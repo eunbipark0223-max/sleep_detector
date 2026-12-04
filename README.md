@@ -2,70 +2,29 @@
 
 <img src="docs/banner.png" width="100%" alt="banner">
 
-# 🚚 졸음 가드 (Sleep Detector)
-
-### AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스
-
-스마트폰 카메라 기반 실시간 1차 분석 + AI 2차 판정으로 **운전자의 졸음 감지**<br>
-단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 **졸음운전 사고 예방**
+# 🚚 AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App) 서비스
 
 <br>
 
-<a href="https://sleepdetector-production-aecd7971.up.railway.app"><img src="https://img.shields.io/badge/Live%20Demo-0B0D0E?style=for-the-badge&logo=railway&logoColor=white"></a>
-<a href="https://github.com/eunbipark0223-max/sleep_detector"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+<a href="https://sleepdetector-production-aecd7971.up.railway.app"><img src="https://img.shields.io/badge/Live%20Demo-1f2a44?style=for-the-badge&logo=railway&logoColor=white"></a>
+&nbsp;
+<a href="https://github.com/eunbipark0223-max/sleep_detector"><img src="https://img.shields.io/badge/GitHub-1f2a44?style=for-the-badge&logo=github&logoColor=white"></a>
+
+<sub>2026.10.12 ~ 2026.11.26 (6주) &nbsp;·&nbsp; 5인 팀 프로젝트 &nbsp;·&nbsp; 메가스터디 빅데이터 기반 AI 활용 앱 & 웹 개발자 과정</sub>
+
 <br>
-<img src="https://img.shields.io/badge/기간-2026.10.12%20~%202026.11.26%20(6주)-4dabf7?style=flat-square">
-<img src="https://img.shields.io/badge/팀-5명-adb5bd?style=flat-square">
-<img src="https://img.shields.io/badge/과정-메가스터디%20빅데이터%20기반%20AI%20활용%20앱%20%26%20웹%20개발자-fcc419?style=flat-square">
+
+[프로젝트 소개](#-프로젝트-소개) · [기술 스택](#-기술-스택) · [시스템 구성](#-시스템-구성) · [성능 평가](#-성능-평가-kpi) · [개발 과정](#-개발-과정) · [시작하기](#-시작하기) · [팀 소개](#-팀-소개)
 
 </div>
-
-<br>
-
-> [!NOTE]
-> **📂 세부 문서**
-> - [`sleep_detector_api/README.md`](sleep_detector_api/README.md) — 서버 · AI 모델 · 관리자 웹 · DB · 보안
-> - [`sleep_detector_app/README.md`](sleep_detector_app/README.md) — 운전자 앱 · 1차 판정 · 화면
-
-<br>
-
-## 📑 목차
-
-1. [팀 소개](#-팀-소개)
-2. [프로젝트 소개](#-프로젝트-소개) — 배경 · 차별점 · 주요 기능 · 대표 화면
-3. [기술 스택](#-기술-스택)
-4. [시스템 구성](#-시스템-구성) — 아키텍처 · 감지 흐름 · 경고 단계
-5. [성능 평가 (KPI)](#-성능-평가-kpi)
-6. [개발 과정](#-개발-과정)
-7. [시작하기](#-시작하기)
-8. [프로젝트 구조](#-프로젝트-구조)
-9. [한계 및 향후 개선](#-한계-및-향후-개선)
-
-<br>
-
-## 👥 팀 소개
-
-<div align="center">
-
-| <img src="https://github.com/eunbipark0223-max.png?size=120" width="100"> | <img src="https://github.com/ccanna95168-hash.png?size=120" width="100"> | <img src="https://github.com/syeonris72.png?size=120" width="100"> | <img src="https://github.com/jihye-jeon2.png?size=120" width="100"> | <img src="https://github.com/dukyoon13.png?size=120" width="100"> |
-| :---: | :---: | :---: | :---: | :---: |
-| **박은비** (PM) | **김세호** | **장수연** | **전지혜** | **권덕윤** |
-| [@eunbipark0223-max](https://github.com/eunbipark0223-max) | [@ccanna95168-hash](https://github.com/ccanna95168-hash) | [@syeonris72](https://github.com/syeonris72) | [@jihye-jeon2](https://github.com/jihye-jeon2) | [@dukyoon13](https://github.com/dukyoon13) |
-| `main` | `a-face` | `b-llm` | `c-app` | `d-admin` |
-
-</div>
-
-| 이름 | 담당 업무 |
-| --- | --- |
-| **박은비** | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
-| **김세호** | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
-| **장수연** | EDA · CNN 학습 · 실험 · LLM · RAG · 규정 도우미 · 음성 퀴즈 출제 · 채점 · 졸음쉼터 지도 |
-| **전지혜** | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
-| **권덕윤** | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
-
-<br>
 
 ## 📌 프로젝트 소개
+
+- 스마트폰 카메라 기반 실시간 1차 분석 + AI 2차 판정으로 **운전자의 졸음 감지**
+- 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 **졸음운전 사고 예방**
+
+> [!NOTE]
+> 세부 문서 — [`sleep_detector_api`](sleep_detector_api/README.md) 서버 · AI · 관리자 웹 · DB · 보안 &nbsp;|&nbsp; [`sleep_detector_app`](sleep_detector_app/README.md) 운전자 앱 · 1차 판정 · 화면
 
 ### 1️⃣ 배경
 
@@ -76,7 +35,7 @@
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4dabf7, #adb5bd', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63, #b4bdd0', 'width': 330 }
   }
 }}%%
 xychart-beta horizontal
@@ -94,7 +53,7 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#adb5bd, #4dabf7', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 330 }
   }
 }}%%
 xychart-beta
@@ -116,7 +75,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4dabf7', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63', 'width': 330 }
   }
 }}%%
 xychart-beta
@@ -149,42 +108,41 @@ xychart-beta
 
 ### 4️⃣ 대표 화면
 
-#### 📱 기사 앱
+**📱 기사 앱**
 
-<div align="center">
+<img src="docs/showcase_app.png" width="100%" alt="기사 앱 화면">
 
-| 홈 | 2단계 휴식 권고 | 운전 중 음성 퀴즈 | 3단계 긴급 | AI 보고서 |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/r_home.jpg" width="160"> | <img src="docs/r_stage2.jpg" width="160"> | <img src="docs/r_quiz.jpg" width="160"> | <img src="docs/r_stage3.jpg" width="160"> | <img src="docs/r_ai.jpg" width="160"> |
+**💻 관리자 웹**
 
-</div>
-
-#### 💻 관리자 웹
-
-<div align="center">
-
-| 홈 · 긴급 카드 | 경고 상세 · AI 분석 · [조치완료] |
-| :---: | :---: |
-| <img src="docs/r_webhome.jpg" width="420"> | <img src="docs/r_webdetail.jpg" width="340"> |
-
-</div>
-
-<br>
+<img src="docs/showcase_web.png" width="100%" alt="관리자 웹 화면">
 
 ## 🛠 기술 스택
 
-| 구분 | 기술 | 세부 |
-| :---: | --- | --- |
-| **기사 앱** | <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white"> <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white"> <img src="https://img.shields.io/badge/ML%20Kit-4285F4?style=for-the-badge&logo=google&logoColor=white"> | Flutter 3.44 · ML Kit Face Detection · flutter_tts · speech_to_text · 카카오맵 WebView |
-| **API 서버** | <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"> <img src="https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge&logo=mediapipe&logoColor=white"> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white"> <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white"> | MediaPipe Face Landmarker · JWT 토큰 인증 |
-| **인증** | <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black"> <img src="https://img.shields.io/badge/Gmail%20SMTP-EA4335?style=for-the-badge&logo=gmail&logoColor=white"> | Firebase Authentication · 구글 로그인 (id_token 검증) · 이메일 가입 (Argon2 해시) · 인증 메일 |
-| **데이터베이스** | <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"> <img src="https://img.shields.io/badge/ChromaDB-FF6446?style=for-the-badge&logoColor=white"> | 계정 · 경고 기록 (MySQL) · RAG 벡터 저장소 (ChromaDB) |
-| **AI 모델** | <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"> <img src="https://img.shields.io/badge/Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=black"> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white"> | CNN ResNet18 · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
-| **관리자 웹** | <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> | admin.html · api.js |
-| **외부 API · 데이터** | <img src="https://img.shields.io/badge/Kakao%20Mobility-FFCD00?style=for-the-badge&logo=kakao&logoColor=black"> | 카카오모빌리티 길찾기 · 공공데이터 졸음쉼터 · AI-Hub · MRL · 국가법령정보센터 |
-| **협업 · 배포** | <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"> <img src="https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white"> <img src="https://img.shields.io/badge/W%26B-FFBE00?style=for-the-badge&logo=weightsandbiases&logoColor=black"> <img src="https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white"> <img src="https://img.shields.io/badge/Slack-4A154B?style=for-the-badge&logo=slack&logoColor=white"> | 브랜치 병합 ⇒ Railway 자동 배포 · 실험 기록 W&B |
+| 구분 | 기술 |
+| :---: | --- |
+| **기사 앱** | <img src="https://img.shields.io/badge/Flutter-1f2a44?style=for-the-badge&logo=flutter&logoColor=02569B"> <img src="https://img.shields.io/badge/Dart-1f2a44?style=for-the-badge&logo=dart&logoColor=0175C2"> <img src="https://img.shields.io/badge/ML%20Kit-1f2a44?style=for-the-badge&logo=google&logoColor=4285F4"> |
+| **API 서버** | <img src="https://img.shields.io/badge/Python-1f2a44?style=for-the-badge&logo=python&logoColor=3776AB"> <img src="https://img.shields.io/badge/FastAPI-1f2a44?style=for-the-badge&logo=fastapi&logoColor=009688"> <img src="https://img.shields.io/badge/MediaPipe-1f2a44?style=for-the-badge&logo=mediapipe&logoColor=0097A7"> <img src="https://img.shields.io/badge/OpenCV-1f2a44?style=for-the-badge&logo=opencv&logoColor=5C3EE8"> <img src="https://img.shields.io/badge/JWT-1f2a44?style=for-the-badge&logo=jsonwebtokens&logoColor=white"> |
+| **AI 모델** | <img src="https://img.shields.io/badge/PyTorch-1f2a44?style=for-the-badge&logo=pytorch&logoColor=EE4C2C"> <img src="https://img.shields.io/badge/Gemini-1f2a44?style=for-the-badge&logo=googlegemini&logoColor=8E75B2"> <img src="https://img.shields.io/badge/ChromaDB-1f2a44?style=for-the-badge"> <img src="https://img.shields.io/badge/Colab-1f2a44?style=for-the-badge&logo=googlecolab&logoColor=F9AB00"> |
+| **DB · 인증** | <img src="https://img.shields.io/badge/MySQL-1f2a44?style=for-the-badge&logo=mysql&logoColor=4479A1"> <img src="https://img.shields.io/badge/Firebase-1f2a44?style=for-the-badge&logo=firebase&logoColor=FFCA28"> <img src="https://img.shields.io/badge/Gmail%20SMTP-1f2a44?style=for-the-badge&logo=gmail&logoColor=EA4335"> |
+| **관리자 웹** | <img src="https://img.shields.io/badge/HTML5-1f2a44?style=for-the-badge&logo=html5&logoColor=E34F26"> <img src="https://img.shields.io/badge/JavaScript-1f2a44?style=for-the-badge&logo=javascript&logoColor=F7DF1E"> |
+| **외부 API** | <img src="https://img.shields.io/badge/Kakao%20Mobility-1f2a44?style=for-the-badge&logo=kakao&logoColor=FFCD00"> |
+| **협업 · 배포** | <img src="https://img.shields.io/badge/GitHub-1f2a44?style=for-the-badge&logo=github&logoColor=white"> <img src="https://img.shields.io/badge/Railway-1f2a44?style=for-the-badge&logo=railway&logoColor=white"> <img src="https://img.shields.io/badge/W%26B-1f2a44?style=for-the-badge&logo=weightsandbiases&logoColor=FFBE00"> <img src="https://img.shields.io/badge/Notion-1f2a44?style=for-the-badge&logo=notion&logoColor=white"> <img src="https://img.shields.io/badge/Slack-1f2a44?style=for-the-badge&logo=slack&logoColor=4A154B"> |
+
+<details>
+<summary>세부 버전 · 라이브러리 · 데이터</summary>
 
 <br>
+
+| 구분 | 세부 |
+| --- | --- |
+| 기사 앱 | Flutter 3.44 · ML Kit Face Detection · flutter_tts · speech_to_text · 카카오맵 WebView |
+| API 서버 | MediaPipe Face Landmarker · OpenCV · JWT |
+| AI 모델 | CNN ResNet18 · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
+| 인증 | Firebase Authentication · 구글 로그인 (id_token 검증) · 이메일 가입 (Argon2 해시) · 구글 SMTP 인증 메일 |
+| 관리자 웹 | admin.html · api.js |
+| 외부 API · 데이터 | 카카오모빌리티 길찾기 · 공공데이터 졸음쉼터 · AI-Hub · MRL · 국가법령정보센터 |
+
+</details>
 
 ## 🧩 시스템 구성
 
@@ -195,7 +153,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#868e96',
+    'lineColor': '#5b6f99',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -229,12 +187,12 @@ flowchart LR
     APP -->|구글 로그인| FB
     ADM -->|구글 로그인| FB
     R -->|id_token 검증| FB
-    classDef gray fill:#f8f9fa,stroke:#adb5bd,stroke-width:1.5px,color:#212529
-    classDef blue fill:#e7f5ff,stroke:#4dabf7,stroke-width:1.5px,color:#212529
-    classDef yellow fill:#fff9db,stroke:#fcc419,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
+    classDef blue fill:#e3e8f2,stroke:#2f3e63,stroke-width:1.5px,color:#212529
+    classDef navy fill:#1f2a44,stroke:#1f2a44,stroke-width:1.5px,color:#ffffff
     class A1,A2,A3,A4,A5,GM,KK,DB,FB gray
     class R,S1,S2,S3,S4 blue
-    class ADM yellow
+    class ADM navy
 ```
 
 ### 2️⃣ 졸음 감지 ⇒ 경고 흐름
@@ -244,7 +202,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#868e96',
+    'lineColor': '#5b6f99',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -258,8 +216,8 @@ flowchart LR
     F["<b>⑥ 관리자 웹</b><br/><small>긴급 알림 · 보고서<br/>[조치완료] ⇒ 0단계</small>"]
     A -->|의심 사진 1장| B -->|졸음 확정| C --> D
     C --> E --> F
-    classDef gray fill:#f8f9fa,stroke:#adb5bd,stroke-width:1.5px,color:#212529
-    classDef blue fill:#e7f5ff,stroke:#4dabf7,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
+    classDef blue fill:#e3e8f2,stroke:#2f3e63,stroke-width:1.5px,color:#212529
     class A,D,F gray
     class B,C,E blue
 ```
@@ -276,7 +234,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#868e96',
+    'lineColor': '#5b6f99',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -299,8 +257,6 @@ flowchart LR
     class S2 orange
     class S3 red
 ```
-
-<br>
 
 ## 📊 성능 평가 (KPI)
 
@@ -335,7 +291,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#adb5bd, #4dabf7', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -370,7 +326,7 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4dabf7, #adb5bd', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63, #b4bdd0', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -404,13 +360,13 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#868e96'
+    'lineColor': '#5b6f99'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① 채점 기준 정의</b><br/><small>시나리오별 정답 단계</small>"] --> B["<b>② 가상 기사 생성</b><br/><small>독립 테스트 계정</small>"] --> C["<b>③ 시나리오 전송</b><br/><small>졸음 · 정차 · 퀴즈 요청</small>"] --> D["<b>④ 응답 수신</b><br/><small>단계 · 출발 거절 · 로그 건수</small>"] --> E["<b>⑤ 자동 대조</b><br/><small>정답과 100% 일치 시 통과</small>"]
-    classDef gray fill:#f8f9fa,stroke:#adb5bd,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
     class A,B,C,D,E gray
 ```
 
@@ -436,7 +392,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#adb5bd, #4dabf7', 'width': 400 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 400 }
   }
 }}%%
 xychart-beta
@@ -462,7 +418,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4dabf7', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63', 'width': 420 }
   }
 }}%%
 xychart-beta
@@ -493,7 +449,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#adb5bd, #4dabf7', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -509,8 +465,6 @@ xychart-beta horizontal
 - 결과: 180장 · 8.1MB (비교 81.4MB) ⇒ **90% 감소**
 
 </details>
-
-<br>
 
 ## 🔄 개발 과정
 
@@ -548,13 +502,13 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#868e96'
+    'lineColor': '#5b6f99'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     T1["<b>10/13</b><br/><small>폰 ML Kit 사용 확정</small>"] --> T2["<b>10/28</b><br/><small>CNN 서버 채택</small>"] --> T3["<b>10/29</b><br/><small>운전 중 음성 퀴즈</small>"] --> T4["<b>11/03</b><br/><small>컬러 사진 CNN 교체</small>"] --> T5["<b>11/04</b><br/><small>RAG 임베딩 교체</small>"] --> T6["<b>11/16</b><br/><small>규칙 경고 · AI 보고 분리</small>"] --> T7["<b>11/19</b><br/><small>따라 말하기 퀴즈 한정</small>"]
-    classDef gray fill:#f8f9fa,stroke:#adb5bd,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
     class T1,T2,T3,T4,T5,T6,T7 gray
 ```
 
@@ -565,7 +519,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#868e96'
+    'lineColor': '#5b6f99'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -577,16 +531,14 @@ flowchart LR
     M["<b>main</b><br/><small>박은비 병합</small>"]
     RW["<b>Railway</b><br/><small>자동 빌드 · 배포</small>"]
     A & B & C & D --> M --> RW
-    classDef gray fill:#f8f9fa,stroke:#adb5bd,stroke-width:1.5px,color:#212529
-    classDef blue fill:#e7f5ff,stroke:#4dabf7,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
+    classDef blue fill:#e3e8f2,stroke:#2f3e63,stroke-width:1.5px,color:#212529
     class A,B,C,D gray
     class M,RW blue
 ```
 
 - 담당별 브랜치 개발 ⇒ `main` 병합 ⇒ Railway 자동 배포
 - 일정 · 업무 · 회의 기록 = Notion · 실험 기록 = Weights & Biases · 소통 = Slack
-
-<br>
 
 ## 🚀 시작하기
 
@@ -622,8 +574,6 @@ flutter run
 > - `google-services.json` = GitHub 미포함 · 팀 드라이브 공유
 > - 환경 변수 · 실기기 실행 · 오류 해결 = README (api) · README (app)
 
-<br>
-
 ## 📁 프로젝트 구조
 
 ```
@@ -645,8 +595,6 @@ sleep_detector/
 > [!WARNING]
 > `.env` · `uploads/` (얼굴 사진) · `google-services.json` · 학습 데이터 = 보안 · 데이터 이용 약관 문제로 GitHub 미업로드
 
-<br>
-
 ## 🔭 한계 및 향후 개선
 
 | 영역 | 한계 | 현재 대응 | 향후 개선 |
@@ -659,10 +607,12 @@ sleep_detector/
 | 운영 | 정차 GPS 미확인 | 기사 확인 + 서버 시각 검사 | GPS 속도 0 확인 뒤 휴식 인정 |
 | 음성 | 주행 소음 인식 67% | 기준 70% · 다시 듣기 · 따라 말하기만 | 소음 환경 추가 시험 · 기준 재설계 |
 
-<br>
+## 👥 팀 소개
 
-<div align="center">
-
-<sub>© 2026 Team 졸음 가드 · 메가스터디 교육 그룹 빅데이터 기반 AI 활용 앱 & 웹 개발자 과정</sub>
-
-</div>
+| | 이름 | 브랜치 | 담당 업무 |
+| :---: | --- | :---: | --- |
+| <a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png?size=80" width="48"></a> | **박은비 (PM)**<br><sub>[@eunbipark0223-max](https://github.com/eunbipark0223-max)</sub> | `main` | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
+| <a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png?size=80" width="48"></a> | **김세호**<br><sub>[@ccanna95168-hash](https://github.com/ccanna95168-hash)</sub> | `a-face` | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
+| <a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png?size=80" width="48"></a> | **장수연**<br><sub>[@syeonris72](https://github.com/syeonris72)</sub> | `b-llm` | EDA · CNN 학습 · 실험 · LLM · RAG · 규정 도우미 · 음성 퀴즈 출제 · 채점 · 졸음쉼터 지도 |
+| <a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png?size=80" width="48"></a> | **전지혜**<br><sub>[@jihye-jeon2](https://github.com/jihye-jeon2)</sub> | `c-app` | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
+| <a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png?size=80" width="48"></a> | **권덕윤**<br><sub>[@dukyoon13](https://github.com/dukyoon13)</sub> | `d-admin` | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
