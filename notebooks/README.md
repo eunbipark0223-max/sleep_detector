@@ -1,35 +1,32 @@
 <div align="center">
 
-# 📓 졸음 가드 노트북
+# AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 AI 모델 학습
 
-**notebooks · 눈 판정 CNN 학습 · KPI 측정 · 데이터 준비**
+>서버 2차 확인용 CNN 학습 · 미세조정 · 검증 · 실험 기록<br/>
+KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터<br/>
 
-서버 2차 확인용 CNN (`eye_cnn_548.pt`) 학습 · 미세조정 · 검증 · 실험 기록<br/>
-KPI ① 눈 판정 정확도 · KPI ⑤ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터
+![Colab](https://img.shields.io/badge/Colab-T4%20GPU-555555?style=flat-square&logo=googlecolab&logoColor=white&labelColor=F9AB00)
+![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7)
+<br>
+![Weights & Biases](https://img.shields.io/badge/W%26B-eye--cnn-555555?style=flat-square&logo=weightsandbiases&logoColor=black&labelColor=FFBE00)
+![AI-Hub](https://img.shields.io/badge/AI--Hub-173%20·%20548%20·%2071421-555555?style=flat-square&labelColor=4264D2)
 
-<br/>
-
-![Colab](https://img.shields.io/badge/Colab-T4%20GPU-2C3E80?style=flat-square&logo=googlecolab&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-2C3E80?style=flat-square&logo=pytorch&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-2C3E80?style=flat-square&logo=google&logoColor=white)
-![W&B](https://img.shields.io/badge/W%26B-eye--cnn-2C3E80?style=flat-square&logo=weightsandbiases&logoColor=white)
-![AI-Hub](https://img.shields.io/badge/AI--Hub-173%20·%20548%20·%2071421-2C3E80?style=flat-square)
-
-[🏠 전체 README](../README.md) · [🖥️ 서버 README](../sleep_detector_api/README.md) · [📱 앱 README](../sleep_detector_app/README.md)
+[전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [앱 README](../sleep_detector_app/README.md)
 
 </div>
 
-## 🏆 결과 한눈에 보기
+## ℹ️ 결과 정리
 
-| 항목 | 결과 |
-| --- | --- |
-| 서버 채택 모델 | **`eye_cnn_548.pt`** (ResNet18 · MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 단계별 미세조정) · 기준 0.4 |
+| 항목                 | 결과 |
+|--------------------| --- |
+| 서버 채택 모델           | **`eye_cnn_548.pt`** (ResNet18 · MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 단계별 미세조정) · 기준 0.4 |
 | 한국인 컬러 151명 균형 정확도 | 83.1% ⇒ **99.4%** · 감은 눈 잘못 취소 9.2 ⇒ **0%** |
-| 팀 사진 (KPI ①) | 반쯤 감은 눈 포함 **94.2%** · 진짜 졸음 잘못 취소 0/159 |
-| 처음 보는 데이터 (71421) | 감은 눈 261/261 · CNN 균형 97.3% |
-| 검증 | 학습 · 시험 같은 사람 0명 · 라벨 섞기 49.2% (누수 없음) · 노트북 vs 서버 458/458 일치 |
+| 팀 사진 (KPI 1️⃣)     | 반쯤 감은 눈 포함 **94.2%** · 진짜 졸음 잘못 취소 0/159 |
+| 처음 보는 데이터 (71421)  | 감은 눈 261/261 · CNN 균형 97.3% |
+| 검증                 | 학습 · 시험 같은 사람 0명 · 라벨 섞기 49.2% (누수 없음) · 노트북 vs 서버 458/458 일치 |
 
-## 🚀 실행 환경
+## ℹ️ 실행 환경
 
 | 구분 | 환경 | 용도 |
 | --- | --- | --- |
@@ -55,17 +52,21 @@ flowchart LR
     class F blue
 ```
 
-- 전처리 = 서버와 같은 파일 `sleep_detector_api/services/eye_preprocess.py` (`crop_eye` · `prep_eye`) ⇒ Colab `/content`에 업로드 후 사용 (저장소 비공개 시기 · git clone 대신)
-- 학습 · 서버 전처리 동일 ⇒ 노트북 vs 실제 서버 결과 458 / 458 일치
+> 전처리 = 서버와 같은 파일 `sleep_detector_api/services/eye_preprocess.py` (`crop_eye` · `prep_eye`) ⇒ Colab `/content`에 업로드 후 사용 (저장소 비공개 시기 · git clone 대신)<br/>
+> 학습 · 서버 전처리 동일 ⇒ 노트북 vs 실제 서버 결과 458 / 458 일치
 
-## 📂 파일 구성
+## ℹ️ 파일 구성
 
-| 노트북 (Colab) | 담당 | 우선 | 내용 | 결과물 |
-| --- | --- | --- | --- | --- |
-| `eye_cnn.ipynb` | 장수연 | P2 | MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 단계별 CNN 학습 · 검증 · 실험 (1 \~ 13번 구간) | `eye_cnn.pt` · `eye_cnn_aihub.pt` · `eye_cnn_548.pt` |
-| `eye_personal.ipynb` | 장수연 | — | 내 뜬 눈 · 감은 눈 사진과 비교하는 개인 기준 모델 실험 (11/05) | 효과 없음 ⇒ 미채택 |
-| `kpi_eye_accuracy.ipynb` | 김세호 | P0 | KPI ① ML Kit · 폰 EAR · 서버 EAR · CNN 판정 정확도 비교 ⇒ 기준값 · 서버 확인 방식 결정 | 앱 · 서버 기준값 |
-| `kpi_voice_quiz.ipynb` | 장수연 | P1 | KPI ⑤ 음성 퀴즈 인식률 (실기기 기록 CSV ⇒ 유형 · 환경별 통과율) | 통과 기준 · 듣기 시간 |
+### 1️⃣ 노트북 (Colab)
+
+| 노트북 (Colab) | 담당 | 우선 | 내용                                                                  | 결과물 |
+| --- | --- | --- |---------------------------------------------------------------------| --- |
+| `eye_cnn.ipynb` | 장수연 | P2 | MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 단계별 CNN 학습 · 검증 · 실험 (1 \~ 13번 구간)    | `eye_cnn.pt` · `eye_cnn_aihub.pt` · `eye_cnn_548.pt` |
+| `eye_personal.ipynb` | 장수연 | — | 내 뜬 눈 · 감은 눈 사진과 비교하는 개인 기준 모델 실험 (11/05)                           | 효과 없음 ⇒ 미채택 |
+| `kpi_eye_accuracy.ipynb` | 김세호 | P0 | KPI 1️⃣ ML Kit · 폰 EAR · 서버 EAR · CNN 판정 정확도 비교 ⇒ 기준값 · 서버 확인 방식 결정 | 앱 · 서버 기준값 |
+| `kpi_voice_quiz.ipynb` | 장수연 | P1 | KPI 5️⃣ 음성 퀴즈 인식률 (실기기 기록 CSV ⇒ 유형 · 환경별 통과율)                       | 통과 기준 · 듣기 시간 |
+
+### 2️⃣ PC 스크립트 · 기록
 
 | PC 스크립트 · 기록 | 담당 | 내용 |
 | --- | --- | --- |
@@ -75,9 +76,10 @@ flowchart LR
 | `rest_areas_json.py` | 장수연 | 공공데이터포털 「전국졸음쉼터표준데이터」 CSV ⇒ 앱 `assets/rest_areas.json` |
 | `new_test_rules.md` | 장수연 | 새 시험지 규칙 (결과 보기 전 커밋) · 11/07 최종 시험 결과 |
 
-## 🗃️ 데이터 준비 (PC)
+## ℹ️ 데이터 준비 (PC)
 
-### `aihub_crop.py` — AI-Hub 173
+### 1️⃣ `aihub_crop.py`
+> AI-Hub 173
 
 | 항목 | 내용 |
 | --- | --- |
@@ -94,14 +96,15 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub_crop.py crop
 # ⇒ D:\aihub173\eye_npz\ 폴더를 드라이브 sleep_detector/aihub_eye/ 에 업로드
 ```
 
-### `aihub548.py` — AI-Hub 548 · 서버 판정 시험
+### 2️⃣ `aihub548.py`
+> AI-Hub 548 · 서버 판정 시험
 
-| 항목 | 내용 |
-| --- | --- |
-| 데이터 | AI-Hub 「안구 움직임 영상 데이터」 (dataSetSn=548) · 한국인 1,510명 · 웹캠 RGB 1280×720 · 30 / 50cm · 정면 · 좌 · 우 · 라벨 open / half / closed |
-| 주의 1 | 시선 데이터라 감은 눈 적음 (Validation G1 28,080장 중 half 478 · closed 505) |
-| 주의 2 | 사람이 아닌 사진 단위 분할 (Validation G1 65명 전원이 Training G1 안에 있음) ⇒ 학습용 자르기에서 Validation 사람 151명 자동 제외 |
-| filekey | TL 55881 · TS_G1_1 55882 · TS_G1_2 55883 · TS_G2_1 55884 · TS_G2_2 55885 · TS_U_1 55886 · TS_U_2 55887 · VL 55888 · VS_G1 55889 · VS_G2 55890 · VS_U 55891 |
+| 항목     | 내용 |
+|--------| --- |
+| 데이터    | AI-Hub 「안구 움직임 영상 데이터」 (dataSetSn=548) · 한국인 1,510명 · 웹캠 RGB 1280×720 · 30 / 50cm · 정면 · 좌 · 우 · 라벨 open / half / closed |
+| 주의사항   | 시선 데이터라 감은 눈 적음 (Validation G1 28,080장 중 half 478 · closed 505) |
+|   | 사람이 아닌 사진 단위 분할 (Validation G1 65명 전원이 Training G1 안에 있음) ⇒ 학습용 자르기에서 Validation 사람 151명 자동 제외 |
+| filekey | TL 55881 · TS_G1_1 55882 · TS_G1_2 55883 · TS_G2_1 55884 · TS_G2_2 55885 · TS_U_1 55886 · TS_U_2 55887 · VL 55888 · VS_G1 55889 · VS_G2 55890 · VS_U_1 55891 |
 
 ```bash
 sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py download --keys 55882
@@ -111,7 +114,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 ```
 
 <details>
-<summary><b>⌨️ <code>aihub548.py</code> 하위 명령 전체</b></summary>
+<summary><b>📁<code>aihub548.py</code> 하위 명령 전체</b></summary>
 
 | 하위 명령 | 용도 |
 | --- | --- |
@@ -127,7 +130,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 
 </details>
 
-### `rest_areas_json.py` — 졸음쉼터 지도
+### 3️⃣ `rest_areas_json.py` — 졸음쉼터 지도
 
 | 항목 | 내용 |
 | --- | --- |
@@ -141,9 +144,10 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 python notebooks\rest_areas_json.py <내려받은 CSV 경로>
 ```
 
-## 🧠 `eye_cnn.ipynb` — CNN 학습
+## ℹ️ `eye_cnn.ipynb`
+> CNN 학습
 
-### 사용 데이터
+### 1️⃣ 사용 데이터
 
 | 데이터 | 내용 | 사용 구간 |
 | --- | --- | --- |
@@ -154,7 +158,7 @@ python notebooks\rest_areas_json.py <내려받은 CSV 경로>
 | AI-Hub 71421 | 한국인 · 디스플레이 시청 컬러 영상 | 마지막 시험 (1번만) |
 | CEW | 외국인 인터넷 얼굴 사진 2,423장 | 원인 확인만 (판단 미사용) |
 
-### 단계별 결과
+### 2️⃣ 단계별 결과
 
 | 모델 | MRL test | AI-Hub 173 (한국인 운전자) | 팀 사진 (KPI ①) | AI-Hub 548 Validation 151명 |
 | --- | --- | --- | --- | --- |
@@ -182,7 +186,7 @@ xychart-beta
 - 카메라에 맞춘 모델 선택: 폰 컬러 카메라 = `eye_cnn_548.pt` · 적외선 카메라 = `eye_cnn_aihub.pt`
 
 <details>
-<summary><b>🧩 구간 구성 (1 ~ 13번)</b></summary>
+<summary><b>📁구간 구성</b></summary>
 
 | 구간 | 내용 | 실행 |
 | --- | --- | --- |
@@ -203,7 +207,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><b>⚙️ 전처리 · 학습 설정</b></summary>
+<summary><b>📁 전처리 · 학습 설정</b></summary>
 
 | 단계 | 서버 (폰 얼굴 사진) | 학습 (눈 사진) |
 | --- | --- | --- |
@@ -223,7 +227,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><b>📈 단계별 학습 상세 (MRL · AI-Hub 173 · AI-Hub 548)</b></summary>
+<summary><b>📁 단계별 학습 상세</b></summary>
 
 **MRL 학습 (2번)**
 
@@ -262,7 +266,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><b>🥊 후보 비교 · 마지막 시험 (8 ~ 9 · 10-6)</b></summary>
+<summary><b>📁후보 비교 · 마지막 시험</b></summary>
 
 | 모델 | 151명 균형 | 151명 감은 눈 취소 | 151명 뜬 눈 오경보 | 173 적외선 | CPU ms |
 | --- | --- | --- | --- | --- | --- |
@@ -294,7 +298,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><b>🔎 누수 · 원인 점검 · 팀 사진 조건별 결과</b></summary>
+<summary><b>📁 누수 · 원인 점검 · 팀 사진 조건별 결과</b></summary>
 
 | 점검 | 결과 |
 | --- | --- |
@@ -323,7 +327,7 @@ xychart-beta
 
 </details>
 
-### 추가 실험 · 최종 시험 (11 \~ 13번)
+### 3️⃣ 추가 실험 · 최종 시험
 
 | 실험 | 내용 | 결과 |
 | --- | --- | --- |
@@ -336,7 +340,7 @@ xychart-beta
 - fold 간 표준편차 0.007 \~ 0.011 ⇒ 1%p 안쪽 차이는 사람이 바뀌면 뒤집힐 수 있는 크기
 
 <details>
-<summary><b>📋 12 · 13번 고르기 결과 (548 학습용 val 115명)</b></summary>
+<summary><b>📁 고르기 결과 (548 학습용 val 115명)</b></summary>
 
 **12번 세로 누르기**
 
@@ -372,7 +376,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><b>🧾 최종 시험 상세 (<code>new_test_rules.md</code> · 11/07)</b></summary>
+<summary><b>📁 최종 시험 상세 (<code>new_test_rules.md</code>)</b></summary>
 
 **시험지**
 
@@ -409,7 +413,8 @@ xychart-beta
 
 </details>
 
-## 👤 `eye_personal.ipynb` — 개인 기준 실험
+## ℹ️ `eye_personal.ipynb`
+> 개인 기준 실험
 
 | 항목 | 내용 |
 | --- | --- |
@@ -420,7 +425,8 @@ xychart-beta
 | 판정 규칙 | `open_closed`가 오경보 3%에서 `none`보다 2%p 넘게 낮을 때만 효과 있음 (결과 전 확정) |
 | 결과 | `none` 21.8% vs `open_closed` 24.1% (오히려 +2.3%p) ⇒ **효과 없음 · 미채택** |
 
-## 🎯 `kpi_eye_accuracy.ipynb` — KPI ① 눈 판정 정확도
+## ℹ️ `kpi_eye_accuracy.ipynb`
+> KPI 1️⃣ 눈 판정 정확도
 
 | 방법 | 완전히 감음 균형 | 반쯤 포함 균형 | 반쯤 포함 놓친 비율 |
 | --- | --- | --- | --- |
@@ -438,11 +444,10 @@ xychart-beta
 | CNN 미세조정 + EAR | 0/159 | 26.6% | 100% |
 | **CNN 548 + EAR (채택)** | **0/159** | **22.9%** | 159/160 |
 
-> [!TIP]
-> 결정: 앱 = ML Kit 확률 0.4 · 서버 = EAR 0.23 + CNN 548 이중 확인 (둘 다 확실히 뜸일 때만 취소)
+> 앱 = ML Kit 확률 0.4 · 서버 = EAR 0.23 + CNN 548 이중 확인 (둘 다 확실히 뜸일 때만 취소)
 
 <details>
-<summary><b>🧪 측정 설계 · 노트북 구간</b></summary>
+<summary><b>📁 측정 설계 · 노트북 구간</b></summary>
 
 | 항목 | 내용 |
 | --- | --- |
@@ -470,7 +475,8 @@ xychart-beta
 
 </details>
 
-## 🎙️ `kpi_voice_quiz.ipynb` — KPI ⑤ 음성 인식
+## ℹ️ `kpi_voice_quiz.ipynb`
+> KPI 5️⃣ 음성 인식
 
 | 항목 | 내용 |
 | --- | --- |
@@ -481,7 +487,7 @@ xychart-beta
 | 결과 | 조용한 곳 **95%** · 주행 소음 64 ⇒ 66 ⇒ **67%** (목표 미달) |
 | 반영 | 유사도 기준 0.8 ⇒ 0.7 · 듣기 7 ⇒ 10초 · 오류 시 다시 듣기 · 덧셈 제외 (따라 말하기만) |
 
-## 📏 실험 · 업로드 규칙
+## ℹ️ 실험 · 업로드 규칙
 
 | 데이터 | 역할 |
 | --- | --- |
@@ -496,12 +502,11 @@ xychart-beta
 - 보고 형식 고정: 전체 / 판정됨 / 판정 불가 / 취소 · 오경보 / 비율 / 95% 범위 (사람 단위 부트스트랩)
 - 시드 0 / 1 모두 통과한 후보만 최종 시험
 
-> [!CAUTION]
-> **업로드 · 보안 규칙**
-> - 학습 데이터 (MRL · AI-Hub) · 자른 눈 · 팀 얼굴 사진 · 사진별 결과 CSV = 저장소 · 단톡 · 공유 드라이브 업로드 금지 (AI-Hub 재배포 금지 · 본인 드라이브만)
-> - 모델 파일 (`.pt`) = 드라이브 ⇒ 서버 `ml_models/` (서버 사용 모델 `eye_cnn_548.pt`만 저장소 포함)
-> - 노트북 = Colab ⇒ 수정 ⇒ 모든 출력 지우기 후 업로드
-> - W&B = 숫자 · 표 · 그래프 · 설정값만 (`wandb.Image` · 사진별 표 금지 · 사람은 a · b · c · d · t 글자로)
+> **업로드 · 보안 규칙**<br/>
+> - 학습 데이터 (MRL · AI-Hub) · 자른 눈 · 팀 얼굴 사진 · 사진별 결과 CSV = 저장소 · 단톡 · 공유 드라이브 업로드 금지 (AI-Hub 재배포 금지 · 본인 드라이브만)<br/>
+> - 모델 파일 (`.pt`) = 드라이브 ⇒ 서버 `ml_models/` (서버 사용 모델 `eye_cnn_548.pt`만 저장소 포함)<br/>
+> - 노트북 = Colab ⇒ 수정 ⇒ 모든 출력 지우기 후 업로드<br/>
+> - W&B = 숫자 · 표 · 그래프 · 설정값만 (`wandb.Image` · 사진별 표 금지 · 사람은 a · b · c · d · t 글자로)<br/>
 > - API 키 (Kaggle · AI-Hub · W&B) = Colab 보안 비밀 · `notebooks/.env` (.gitignore) · 노트북 · 출력에 기록 금지
 
-**출처**: MRL Eye Dataset · AI-Hub 173 · 548 · 71421 · 공공데이터포털 전국졸음쉼터표준데이터
+**출처**: MRL Eye Dataset · AI-Hub 173 · AI-Hub 548 · AI-Hub 71421 · 공공데이터포털 전국졸음쉼터표준데이터
