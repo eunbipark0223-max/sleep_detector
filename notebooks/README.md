@@ -10,7 +10,7 @@ KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hu
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7)
 <br>
 ![Weights & Biases](https://img.shields.io/badge/W%26B-eye--cnn-555555?style=flat-square&logo=weightsandbiases&logoColor=black&labelColor=FFBE00)
-![AI-Hub](https://img.shields.io/badge/AI--Hub-173%20·%20548%20·%2071421-555555?style=flat-square&labelColor=4264D2)
+![AI-Hub](https://img.shields.io/badge/AI--Hub-173%20·%20548%20·%2071421-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=4264D2)
 
 [전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [앱 README](../sleep_detector_app/README.md)
 
@@ -40,14 +40,14 @@ KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hu
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① PC 다운로드</b><br/><small>AI-Hub API<br/>aihub_crop.py · aihub548.py</small>"] --> B["<b>② PC 눈 자르기</b><br/><small>서버와 같은 MediaPipe · crop_eye<br/>crops_*.npz</small>"] --> C["<b>③ 드라이브 업로드</b><br/><small>본인 드라이브만</small>"] --> D["<b>④ Colab 학습</b><br/><small>eye_cnn.ipynb<br/>T4 · W&B 기록</small>"] --> E["<b>⑤ PC 서버 판정 시험</b><br/><small>aihub548.py eval · team · extra</small>"] --> F["<b>⑥ 서버 반영</b><br/><small>ml_models/ · config.py</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
     class F blue
 ```
@@ -171,7 +171,7 @@ python notebooks\rest_areas_json.py <내려받은 CSV 경로>
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta
