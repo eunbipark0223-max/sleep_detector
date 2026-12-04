@@ -37,7 +37,8 @@
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#94a3b8'
+    'lineColor': '#94a3b8',
+    'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -128,6 +129,17 @@ CREATE DATABASE sleep_detector CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 - 빈 DB만 생성 ⇒ 테이블은 서버 시작 시 자동 생성 (SQLAlchemy) · 시연 데이터 `python tools/seed_demo.py`
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
+    'lineColor': '#94a3b8',
+    'primaryColor': '#e8eefb',
+    'primaryTextColor': '#1e293b',
+    'primaryBorderColor': '#5b76b8',
+    'edgeLabelBackground': '#ffffff'
+  }
+}}%%
 erDiagram
     users ||--o{ sleep_events : "경고 기록"
     employees ||..o| users : "사번 확인"
@@ -496,7 +508,8 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#94a3b8'
+    'lineColor': '#94a3b8',
+    'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -515,7 +528,7 @@ flowchart LR
 
 - 두 방법 **모두** '확실히 뜸'일 때만 취소 ⇒ 진짜 졸음을 놓치지 않는 쪽 우선
 - 반쯤 감은 눈: 평소 뜬 눈 EAR × 0.85 미만이 최근 4번 중 3번 ⇒ 확정
-- 평가 결과: 진짜 졸음 잘못 취소 **0/159** · 뜬 눈 걸러 냄 159/160 · AI-Hub 548 감은 눈 잘못 취소 0/900
+- 평가 결과: 진짜 졸음 잘못 취소 **0/159** · 뜬 눈 걸러 냄 159/160 · AI-Hub 안구 움직임 영상 데이터 감은 눈 잘못 취소 0/900
 
 <details>
 <summary><b>📁 기준값 · 반쯤 감은 눈 취소율</b></summary>
@@ -538,7 +551,7 @@ flowchart LR
 }}%%
 xychart-beta horizontal
     title "반쯤 감은 눈 잘못 취소율 (팀 사진 109장, %)"
-    x-axis ["CNN 단독", "CNN(미세조정) + EAR", "CNN(548) + EAR"]
+    x-axis ["CNN 단독", "CNN(미세조정) + EAR", "CNN(AI-Hub 안구 움직임) + EAR"]
     y-axis "%" 0 --> 50
     bar [48.6, 26.6, 0]
     bar [0, 0, 22.9]
@@ -616,7 +629,7 @@ flowchart LR
 | 채점 | 공백 · 문장부호 제거 후 1 − 편집 거리 ÷ 글자 수 ≥ **0.7** (들은 말 중 가장 비슷한 부분) |
 | 시간 · 기회 | 듣기 10초 · 기회 2번 |
 | 덧셈 제외 이유 | 숫자를 기억해 계산하느라 폰 화면을 보게 됨 (11/19 시연에서 발견) |
-| 인식률 (KPI ⑤) | 조용한 곳 95% · 주행 소음 64 ⇒ 66 ⇒ 67% (목표 90% 미달) |
+| 인식률 (KPI 5️⃣) | 조용한 곳 95% · 주행 소음 64 ⇒ 66 ⇒ 67% (목표 90% 미달) |
 
 - 근거: 도로교통법 제49조 + 시행령 제29조 (손 안 쓰는 장치 예외) ⇒ 음성 방식
 - 정답은 서버에만 · 채점한 문제 삭제 (재전송 방지) · 같은 문장 연달아 출제 X
@@ -631,15 +644,15 @@ flowchart LR
 | 용도 | 데이터 | 대상 · 규모 |
 | --- | --- | --- |
 | 기본 학습 | MRL Eye Dataset | 외국인 · 적외선 · 37명 · 8.5만 장 |
-| 미세 학습 | AI-Hub 173 | 한국인 · 적외선 · 599명 |
-| 미세 학습 | AI-Hub 548 (TS_G1_1) | 한국인 · 컬러 · 324명 |
-| 측정 | AI-Hub 548 (Validation) | 한국인 · 컬러 · 151명 |
-| 최종 시험 | AI-Hub 548 (TS_G1_2) · AI-Hub 71421 | 한국인 · 컬러 · 255명 / 컬러 영상 47명 |
+| 미세 학습 | AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 | 한국인 · 적외선 · 599명 |
+| 미세 학습 | AI-Hub 안구 움직임 영상 데이터 (TS_G1_1) | 한국인 · 컬러 · 324명 |
+| 측정 | AI-Hub 안구 움직임 영상 데이터 (Validation) | 한국인 · 컬러 · 151명 |
+| 최종 시험 | AI-Hub 안구 움직임 영상 데이터 (TS_G1_2) · AI-Hub 디스플레이 시청자 시선 및 안구 움직임 영상 | 한국인 · 컬러 · 255명 / 컬러 영상 47명 |
 | 확인 · 비교 | 팀 사진 · CEW | 5명 458장 / 외국인 인터넷 사진 2,423장 (학습 미사용) |
 
 - 클래스 불균형: [뜸]만 답해도 정확도 98% ⇒ 학습 1:1 균등 추출 · 평가 = 균형 정확도
-- 피험자 중복: MRL 피험자 기준 재분할 · 548 Validation과 겹치는 피험자 학습 제외
-- 학습 사진 GitHub 미업로드 (AI-Hub 재배포 금지) · 학습 노트북 = [`notebooks/`](../notebooks/README.md)
+- 피험자 중복: MRL Eye Dataset 피험자 기준 재분할 · AI-Hub 안구 움직임 영상 데이터 Validation과 겹치는 피험자 학습 제외
+- 학습 사진 GitHub 미업로드 (AI-Hub 데이터 재배포 금지) · 학습 노트북 = [`notebooks/`](../notebooks/README.md)
 
 ### 2️⃣ 모델 사양
 
@@ -656,9 +669,9 @@ flowchart LR
 
 | 단계 | 학습 데이터 | 결과 |
 | --- | --- | --- |
-| 베이스라인 | MRL Eye (외국인) | 공개 95.9% ≠ 한국인 82.5% |
-| 미세조정 | MRL ⇒ AI-Hub 173 | 93.8% (트럭 96.5%) · 적외선용 보관 |
-| **최종 채택** | MRL ⇒ 173 ⇒ 548 TS_G1_1 | 151명 83.1 ⇒ **99.4%** · 감은 눈 취소 9.2 ⇒ 0% |
+| 베이스라인 | MRL Eye Dataset (외국인) | 공개 95.9% ≠ 한국인 82.5% |
+| 미세조정 | MRL Eye Dataset ⇒ AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 | 93.8% (트럭 96.5%) · 적외선용 보관 |
+| **최종 채택** | MRL Eye Dataset ⇒ AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 ⇒ AI-Hub 안구 움직임 영상 데이터 TS_G1_1 | 151명 83.1 ⇒ **99.4%** · 감은 눈 취소 9.2 ⇒ 0% |
 
 ```mermaid
 %%{init: {
@@ -670,7 +683,7 @@ flowchart LR
 }}%%
 xychart-beta
     title "한국인 균형 정확도 (%)"
-    x-axis ["MRL", "+ AI-Hub 173", "+ AI-Hub 548"]
+    x-axis ["MRL Eye", "+ AI-Hub 졸음운전", "+ AI-Hub 안구 움직임"]
     y-axis "%" 50 --> 100
     bar [82.5, 93.8, 0]
     bar [0, 0, 99.4]
@@ -713,12 +726,12 @@ flowchart LR
 | 균형 정확도 (부트스트랩) | 99.4% (99.2 \~ 99.7%) · 라벨 무작위 섞기 49.2% ⇒ 누수 없음 |
 | 틀린 사진 직접 검토 | 60장 중 57장 = 라벨 오류 |
 | 노트북 vs 실제 서버 | 458 / 458 일치 |
-| 처음 보는 데이터 (AI-Hub 71421 · 6명) | 감은 눈 261 / 261 · 균형 97.3% |
+| 처음 보는 데이터 (AI-Hub 디스플레이 시청자 시선 및 안구 움직임 영상 · 6명) | 감은 눈 261 / 261 · 균형 97.3% |
 
 | 탈락한 시도 | 이유 |
 | --- | --- |
 | 반쯤 감은 눈 = 감음 학습 | 최종 시험 (255명) 오경보 3.4 ⇒ 6.2% (+2.9%p) |
-| half1 | 최종 시험 (71421 · 47명) 오경보 29.1 ⇒ 37.5% (+8.4%p) |
+| half1 | 최종 시험 (AI-Hub 디스플레이 시청자 시선 및 안구 움직임 영상 · 47명) 오경보 29.1 ⇒ 37.5% (+8.4%p) |
 | 세로 누르기 증강 | 측정용 데이터에서 효과 재현 X |
 
 </details>
@@ -754,8 +767,8 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    T["<b>템플릿 보고서 먼저 저장</b><br/><small>경고와 동시 · 숫자만 채움</small>"] --> AG["<b>Agent</b><br/><small>졸음 기록 조회 · 규정 검색 (RAG)</small>"]
-    AG --> CK{"<b>코드 검사</b><br/><small>숫자 = 기록?</small>"]
+    T["<b>템플릿 보고서 먼저 저장</b><br/><small>경고와 동시 · 숫자만 채움</small>"] --> AG["<b>Agent</b><br/><small>졸음 기록 조회 · 규정 검색</small>"]
+    AG --> CK{"<b>코드 검사</b><br/><small>숫자 일치 여부</small>"]
     CK -->|예| AI["<b>AI 보고서로 교체</b>"]
     CK -->|아니오| TP["<b>템플릿 유지</b>"]
     AI & TP --> OUT["<b>관리자 웹 · 앱 운행 리포트</b>"]
@@ -790,7 +803,7 @@ flowchart LR
     Q1["<b>① 규정 질문</b><br/><small>채팅 · 경고 상황</small>"] --> Q2["<b>② 후속 질문 처리</b><br/><small>짧은 질문만 직전 질문 결합</small>"] --> Q3["<b>③ 라우팅</b><br/><small>법령 · 일반 자료 구분</small>"] --> Q4["<b>④ 검색</b><br/><small>gemini-embedding-2</small>"]
     Q4 <--> CH[("<b>Chroma</b><br/><small>chroma_db/</small>")]
     KN["<b>knowledge/</b><br/><small>법령 8조 · 공식 자료 3건</small>"] -->|처음 1번 색인| CH
-    Q4 --> L1["<b>⑤ LLM 답변</b><br/><small>gemini-3.5-flash-lite</small>"] --> L2["<b>⑥ 코드 검사</b><br/><small>숫자 ≠ 근거 ⇒ 템플릿</small>"] --> L3["<b>⑦ 답 + 근거 카드</b><br/><small>출처 배지 · 원문</small>"]
+    Q4 --> L1["<b>⑤ LLM 답변</b><br/><small>gemini-3.5-flash-lite</small>"] --> L2["<b>⑥ 코드 검사</b><br/><small>숫자 불일치 시 템플릿</small>"] --> L3["<b>⑦ 답 + 근거 카드</b><br/><small>출처 배지 · 원문</small>"]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     classDef yellow fill:#faf3dc,stroke:#d9b85c,stroke-width:1.5px,color:#1e293b
@@ -916,7 +929,7 @@ flowchart LR
 
 | 설정 | 값 | 설명 |
 | --- | --- | --- |
-| `EAR_THRESHOLD` | 0.23 | 기본 EAR 기준 (10/28 KPI ① 0.20 ⇒ 0.23) |
+| `EAR_THRESHOLD` | 0.23 | 기본 EAR 기준 (10/28 KPI 1️⃣ 0.20 ⇒ 0.23) |
 | `CONFIRM_OPEN_MARGIN` | 0.03 | EAR ≥ 기준 + 이 값 ⇒ 확실히 뜸 |
 | `CNN_CLOSED_PROB` | 0.4 | CNN 감음 기준 (`eye_cnn_548.pt`) |
 | `CALIB_FRAMES` · `CALIB_RATIO` | 5장 · 0.7 | 개인 기준 = 뜬 눈 EAR 중간값 × 0.7 (0.15 \~ 0.25) |
@@ -926,7 +939,7 @@ flowchart LR
 | `PING_SEC` | 30초 | 앱 상태 전송 간격 (앱 `pingSec`과 동일) |
 | `TOKEN_EXPIRE_MIN` | 12시간 | 운행 중 로그인 끊김 방지 |
 | `VOICE_QUIZ_MAX_TRIES` · `LISTEN_SEC` | 2번 · 10초 | 퀴즈 기회 · 듣는 시간 |
-| `REPEAT_MIN_SCORE` | 0.7 | 따라 말하기 통과 기준 (KPI ⑤ 0.8 ⇒ 0.7) |
+| `REPEAT_MIN_SCORE` | 0.7 | 따라 말하기 통과 기준 (KPI 5️⃣ 0.8 ⇒ 0.7) |
 | `ADMIN_SIGNUP_MAX_FAILS` · `LOCK_MIN` | 5번 · 10분 | 관리자 사번 알아맞히기 방지 |
 
 ## ℹ️ 모듈별 상세
@@ -1033,9 +1046,9 @@ flowchart LR
 | `mock_server.py` | DB · AI 없이 앱 화면 개발용 모의 서버 (진짜 서버와 같은 응답 모양) |
 | `tools/seed_demo.py` | 시연 데이터 입력 |
 | `tools/send_test_mail.py` | SMTP 메일 발송 시험 |
-| `tools/kpi3_scenarios.py` | KPI ③ 단계 전환 시나리오 자동 시험 (임시 SQLite · 가짜 AI) |
-| `tools/kpi4_rag.py` | KPI ④ RAG 효과 비교 (질문 CSV는 드라이브) |
-| `tools/stt_score.py` | KPI ⑤ STT 채점 |
+| `tools/kpi3_scenarios.py` | KPI 3️⃣ 단계 전환 시나리오 자동 시험 (임시 SQLite · 가짜 AI) |
+| `tools/kpi4_rag.py` | KPI 4️⃣ RAG 효과 비교 (질문 CSV는 드라이브) |
+| `tools/stt_score.py` | KPI 5️⃣ STT 채점 |
 | `tools/check_cnn.py` · `webcam_eye_cnn.py` | CNN 모델 확인 · 웹캠 실시간 확인 |
 | `tools/eye_replay.py` · `kpi_frames.py` · `phone_drive_wandb.py` | 영상 재생 · 프레임 정리 (앱 카메라 크기 640×480) · 시연 폰 운행 W&B 기록 |
 | `tools/requirements-cnn.txt` | CNN 도구용 torch 설치 목록 |
