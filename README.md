@@ -1,41 +1,52 @@
 <div align="center">
 
-<img src="docs/banner.png" width="100%" alt="banner">
+<img src="docs/images/banner.jpg" width="100%" alt="졸음 가드 배너" />
 
-# 🚚 AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App) 서비스
+# 🚚 졸음 가드
 
-<br>
+**AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스**
 
-<a href="https://sleepdetector-production-aecd7971.up.railway.app"><img src="https://img.shields.io/badge/Live%20Demo-1f2a44?style=for-the-badge&logo=railway&logoColor=white"></a>
-&nbsp;
-<a href="https://github.com/eunbipark0223-max/sleep_detector"><img src="https://img.shields.io/badge/GitHub-1f2a44?style=for-the-badge&logo=github&logoColor=white"></a>
+스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 운전자의 졸음 감지<br/>
+단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 졸음운전 사고 예방
 
-<sub>2026.10.12 ~ 2026.11.26 (6주) &nbsp;·&nbsp; 5인 팀 프로젝트 &nbsp;·&nbsp; 메가스터디 빅데이터 기반 AI 활용 앱 & 웹 개발자 과정</sub>
+<br/>
 
-<br>
+![Flutter](https://img.shields.io/badge/Flutter-3.44-2C3E80?style=flat-square&logo=flutter&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-2C3E80?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-2C3E80?style=flat-square&logo=fastapi&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-2C3E80?style=flat-square&logo=mysql&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-2C3E80?style=flat-square&logo=pytorch&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-2C3E80?style=flat-square&logo=googlegemini&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth-2C3E80?style=flat-square&logo=firebase&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-Deploy-2C3E80?style=flat-square&logo=railway&logoColor=white)
 
-[프로젝트 소개](#-프로젝트-소개) · [기술 스택](#-기술-스택) · [시스템 구성](#-시스템-구성) · [성능 평가](#-성능-평가-kpi) · [개발 과정](#-개발-과정) · [시작하기](#-시작하기) · [팀 소개](#-팀-소개)
+[🌐 배포 사이트](https://sleepdetector-production-aecd7971.up.railway.app) · [📄 API 문서](https://sleepdetector-production-aecd7971.up.railway.app/docs) · [🖥️ 서버 README](sleep_detector_api/README.md) · [📱 앱 README](sleep_detector_app/README.md) · [📓 노트북 README](notebooks/README.md)
 
 </div>
 
+| 항목 | 내용 |
+| --- | --- |
+| 📅 개발 기간 | 2026.10.12 \~ 2026.11.26 (6주) |
+| 🎓 과정 | 메가스터디 교육 그룹 · 빅데이터 기반 AI 활용 앱 & 웹 개발자 (풀스택) |
+| 🌐 배포 | [sleepdetector-production-aecd7971.up.railway.app](https://sleepdetector-production-aecd7971.up.railway.app) |
+| 💻 저장소 | [eunbipark0223-max/sleep_detector](https://github.com/eunbipark0223-max/sleep_detector) |
+
 ## 📌 프로젝트 소개
 
-- 스마트폰 카메라 기반 실시간 1차 분석 + AI 2차 판정으로 **운전자의 졸음 감지**
-- 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 **졸음운전 사고 예방**
+### 왜 만들었나
 
-> [!NOTE]
-> 세부 문서 — [`sleep_detector_api`](sleep_detector_api/README.md) 서버 · AI · 관리자 웹 · DB · 보안 &nbsp;|&nbsp; [`sleep_detector_app`](sleep_detector_app/README.md) 운전자 앱 · 1차 판정 · 화면
-
-### 1️⃣ 배경
-
-#### 졸음운전 사고 100건당 사망자 13.4명 ⇒ 과속의 **1.9배**
+| 문제 | 근거 |
+| --- | --- |
+| 졸음운전은 가장 치명적인 사고 원인 | 사고 100건당 사망자 13.4명 ⇒ 과속의 **1.9배** |
+| 사업용 화물차의 높은 위험 | 1만 대당 사망자 3.64명 ⇒ 자가용의 **2.8배** |
+| 휴게 규정 확인 수단 부재 | 2시간 운전 후 15분 휴식 규정 존재 · 15분 미만 휴게 응답 **52.3%** · DTG 제출률 50% 미만 |
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63, #b4bdd0', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2, #c3cdee', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -46,14 +57,15 @@ xychart-beta horizontal
     bar [0, 11.4, 7.1, 6.3]
 ```
 
-#### 사업용 화물차 1만 대당 사망자 3.64명 ⇒ 자가용의 **2.8배**
+<details>
+<summary><b>📊 화물차 사망자 · DTG 제출률 그래프</b></summary>
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 330 }
   }
 }}%%
 xychart-beta
@@ -64,18 +76,12 @@ xychart-beta
     bar [0, 3.64]
 ```
 
-#### 휴게 확인 수단 부재
-
-- 연속 2시간 운전 후 15분 휴식 규정 존재
-- 15분 미만 휴게 응답 **52.3%**
-- DTG 제출률 50% 미만
-
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2', 'width': 330 }
   }
 }}%%
 xychart-beta
@@ -85,75 +91,49 @@ xychart-beta
     bar [43.1, 46.8, 49.1, 47.9]
 ```
 
-### 2️⃣ 기존 서비스와의 차이
+</details>
+
+### 기존 서비스와의 차이
 
 | 구분 | 졸음 발생 전 | 졸음 발생 시 | 졸음 발생 후 |
 | --- | --- | --- | --- |
 | 현재 국내 화물차 | 운행기록장치 (DTG) | 차로이탈 경고 | 대응 없음 |
-| **졸음 가드** | 개인 눈 기준 측정 · 2시간 연속 운전 휴게 알림 · 휴게 현황 관리자 공유 | 폰 ML Kit 1차 판정 · 서버 CNN + EAR 2차 판정 · 규칙 단계 즉시 경고 | 음성 퀴즈 · 졸음쉼터 안내 · 휴식 15분 · Agent 보고서 · 관리자 조치완료 |
+| **졸음 가드** | 개인 눈 기준 측정 · 2시간 휴게 알림 · 휴게 현황 관리자 공유 | 폰 ML Kit 1차 · 서버 CNN + EAR 2차 · 규칙 단계 즉시 경고 | 음성 퀴즈 · 졸음쉼터 안내 · 15분 휴식 · Agent 보고서 · 관리자 조치완료 |
 
-### 3️⃣ 주요 기능
+## ✨ 주요 기능
 
 | 대상 | 기능 | 설명 |
 | --- | --- | --- |
-| 📱 **기사 앱** | 1차 졸음 감지 | 폰 ML Kit로 실시간 눈 감김 · 고개 숙임 판정 · 의심 순간만 사진 1장 전송 |
-|  | 단계별 경고 | 10분 안 졸음 횟수 ⇒ 1 ~ 3단계 화면 · 경고음 · 음성 안내 |
-|  | 음성 퀴즈 | 2단계 진입 시 따라 말하기 퀴즈로 각성 확인 · 2번 실패 시 단계 상승 |
-|  | 휴게 관리 | 2시간 연속 운전 휴게 알림 · 졸음쉼터 지도 · 15분 휴식 타이머 |
-|  | 기록 · 도우미 | 운행 리포트 · 운행 기록 달력 · RAG 규정 도우미 챗봇 |
-| 🖥️ **서버** | 2차 판정 | MediaPipe EAR + CNN 재확인 · 확실히 뜬 눈만 경고 취소 |
-|  | AI 보고서 | LLM 상황 요약 · RAG 근거 규정 · Agent 관리자 보고서 |
-| 💻 **관리자 웹** | 긴급 관제 | 3단계 알림 띠 · 알림음 · 경고 상세 · [조치완료]로 앱 단계 해제 |
-|  | 기사 관리 · 통계 | 운행 중 기사 · 누적 경고 · 시간대별 · 주간 추이 |
+| 📱 기사 앱 | 1차 졸음 감지 | 폰 ML Kit 실시간 눈 감김 · 고개 숙임 판정 · 의심 순간만 사진 1장 전송 |
+| | 단계별 경고 | 10분 안 졸음 횟수 ⇒ 1 \~ 3단계 화면 · 경고음 · 음성 안내 |
+| | 음성 퀴즈 | 2단계 진입 시 따라 말하기로 각성 확인 · 2번 실패 시 단계 상승 |
+| | 휴게 관리 | 2시간 연속 운전 휴게 알림 · 졸음쉼터 지도 · 15분 휴식 타이머 |
+| | 기록 · 도우미 | 운행 리포트 · 운행 기록 달력 · RAG 규정 도우미 챗봇 |
+| 🖥️ 서버 | 2차 판정 | MediaPipe EAR + CNN 재확인 · 확실히 뜬 눈만 경고 취소 |
+| | AI 보고서 | LLM 상황 요약 · RAG 근거 규정 · Agent 관리자 보고서 |
+| 💻 관리자 웹 | 긴급 관제 | 3단계 알림 띠 · 알림음 · 경고 상세 · [조치완료]로 앱 단계 해제 |
+| | 기사 관리 · 통계 | 운행 중 기사 · 누적 경고 · 시간대별 · 주간 추이 |
 
-### 4️⃣ 대표 화면
+## 🖼️ 화면
 
-**📱 기사 앱**
+### 📱 기사 앱
 
-<img src="docs/showcase_app.png" width="100%" alt="기사 앱 화면">
+![기사 앱](docs/images/app_main.png)
 
-**💻 관리자 웹**
+### 💻 관리자 웹
 
-<img src="docs/showcase_web.png" width="100%" alt="관리자 웹 화면">
+![관리자 웹](docs/images/web_main.png)
 
-## 🛠 기술 스택
+## 🏗️ 시스템 구성
 
-| 구분 | 기술 |
-| :---: | --- |
-| **기사 앱** | <img src="https://img.shields.io/badge/Flutter-1f2a44?style=for-the-badge&logo=flutter&logoColor=02569B"> <img src="https://img.shields.io/badge/Dart-1f2a44?style=for-the-badge&logo=dart&logoColor=0175C2"> <img src="https://img.shields.io/badge/ML%20Kit-1f2a44?style=for-the-badge&logo=google&logoColor=4285F4"> |
-| **API 서버** | <img src="https://img.shields.io/badge/Python-1f2a44?style=for-the-badge&logo=python&logoColor=3776AB"> <img src="https://img.shields.io/badge/FastAPI-1f2a44?style=for-the-badge&logo=fastapi&logoColor=009688"> <img src="https://img.shields.io/badge/MediaPipe-1f2a44?style=for-the-badge&logo=mediapipe&logoColor=0097A7"> <img src="https://img.shields.io/badge/OpenCV-1f2a44?style=for-the-badge&logo=opencv&logoColor=5C3EE8"> <img src="https://img.shields.io/badge/JWT-1f2a44?style=for-the-badge&logo=jsonwebtokens&logoColor=white"> |
-| **AI 모델** | <img src="https://img.shields.io/badge/PyTorch-1f2a44?style=for-the-badge&logo=pytorch&logoColor=EE4C2C"> <img src="https://img.shields.io/badge/Gemini-1f2a44?style=for-the-badge&logo=googlegemini&logoColor=8E75B2"> <img src="https://img.shields.io/badge/ChromaDB-1f2a44?style=for-the-badge"> <img src="https://img.shields.io/badge/Colab-1f2a44?style=for-the-badge&logo=googlecolab&logoColor=F9AB00"> |
-| **DB · 인증** | <img src="https://img.shields.io/badge/MySQL-1f2a44?style=for-the-badge&logo=mysql&logoColor=4479A1"> <img src="https://img.shields.io/badge/Firebase-1f2a44?style=for-the-badge&logo=firebase&logoColor=FFCA28"> <img src="https://img.shields.io/badge/Gmail%20SMTP-1f2a44?style=for-the-badge&logo=gmail&logoColor=EA4335"> |
-| **관리자 웹** | <img src="https://img.shields.io/badge/HTML5-1f2a44?style=for-the-badge&logo=html5&logoColor=E34F26"> <img src="https://img.shields.io/badge/JavaScript-1f2a44?style=for-the-badge&logo=javascript&logoColor=F7DF1E"> |
-| **외부 API** | <img src="https://img.shields.io/badge/Kakao%20Mobility-1f2a44?style=for-the-badge&logo=kakao&logoColor=FFCD00"> |
-| **협업 · 배포** | <img src="https://img.shields.io/badge/GitHub-1f2a44?style=for-the-badge&logo=github&logoColor=white"> <img src="https://img.shields.io/badge/Railway-1f2a44?style=for-the-badge&logo=railway&logoColor=white"> <img src="https://img.shields.io/badge/W%26B-1f2a44?style=for-the-badge&logo=weightsandbiases&logoColor=FFBE00"> <img src="https://img.shields.io/badge/Notion-1f2a44?style=for-the-badge&logo=notion&logoColor=white"> <img src="https://img.shields.io/badge/Slack-1f2a44?style=for-the-badge&logo=slack&logoColor=4A154B"> |
-
-<details>
-<summary>세부 버전 · 라이브러리 · 데이터</summary>
-
-<br>
-
-| 구분 | 세부 |
-| --- | --- |
-| 기사 앱 | Flutter 3.44 · ML Kit Face Detection · flutter_tts · speech_to_text · 카카오맵 WebView |
-| API 서버 | MediaPipe Face Landmarker · OpenCV · JWT |
-| AI 모델 | CNN ResNet18 · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
-| 인증 | Firebase Authentication · 구글 로그인 (id_token 검증) · 이메일 가입 (Argon2 해시) · 구글 SMTP 인증 메일 |
-| 관리자 웹 | admin.html · api.js |
-| 외부 API · 데이터 | 카카오모빌리티 길찾기 · 공공데이터 졸음쉼터 · AI-Hub · MRL · 국가법령정보센터 |
-
-</details>
-
-## 🧩 시스템 구성
-
-### 1️⃣ 아키텍처
+### 아키텍처
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#5b6f99',
+    'lineColor': '#8599b1',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -187,22 +167,22 @@ flowchart LR
     APP -->|구글 로그인| FB
     ADM -->|구글 로그인| FB
     R -->|id_token 검증| FB
-    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
-    classDef blue fill:#e3e8f2,stroke:#2f3e63,stroke-width:1.5px,color:#212529
-    classDef navy fill:#1f2a44,stroke:#1f2a44,stroke-width:1.5px,color:#ffffff
+    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef yellow fill:#fff6da,stroke:#e8c25a,stroke-width:1.5px,color:#1c2547
     class A1,A2,A3,A4,A5,GM,KK,DB,FB gray
     class R,S1,S2,S3,S4 blue
-    class ADM navy
+    class ADM yellow
 ```
 
-### 2️⃣ 졸음 감지 ⇒ 경고 흐름
+### 졸음 감지 ⇒ 경고 흐름
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#5b6f99',
+    'lineColor': '#8599b1',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -216,25 +196,23 @@ flowchart LR
     F["<b>⑥ 관리자 웹</b><br/><small>긴급 알림 · 보고서<br/>[조치완료] ⇒ 0단계</small>"]
     A -->|의심 사진 1장| B -->|졸음 확정| C --> D
     C --> E --> F
-    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
-    classDef blue fill:#e3e8f2,stroke:#2f3e63,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
     class A,D,F gray
     class B,C,E blue
 ```
 
-> [!IMPORTANT]
-> 경고 단계 = AI가 아닌 **규칙**으로 즉시 결정 · AI는 응답 뒤 보고서만 작성 (경고 지연 방지)
+> [!NOTE]
+> 경고 단계는 AI가 아닌 **규칙**으로 즉시 결정 · AI는 응답 뒤 보고서만 작성 ⇒ 경고 지연 방지
 
-- 앱 판정 상세 = README (app) · 서버 판정 · AI 상세 = README (api)
-
-### 3️⃣ 경고 단계
+### 경고 단계
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#5b6f99',
+    'lineColor': '#8599b1',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -248,41 +226,48 @@ flowchart LR
     S1 -.->|10분 졸음 없음| S0
     S2 -.->|휴식 15분| S1
     S3 -.->|관리자 조치완료| S0
-    classDef green fill:#ebfbee,stroke:#40c057,stroke-width:1.5px,color:#212529
-    classDef yellow fill:#fff9db,stroke:#fcc419,stroke-width:1.5px,color:#212529
-    classDef orange fill:#fff4e6,stroke:#ff922b,stroke-width:1.5px,color:#212529
-    classDef red fill:#fff5f5,stroke:#fa5252,stroke-width:1.5px,color:#212529
+    classDef green fill:#ebfbee,stroke:#40c057,stroke-width:1.5px,color:#1c2547
+    classDef yellow fill:#fff6da,stroke:#e8c25a,stroke-width:1.5px,color:#1c2547
+    classDef orange fill:#fff4e6,stroke:#ff922b,stroke-width:1.5px,color:#1c2547
+    classDef red fill:#fff5f5,stroke:#fa5252,stroke-width:1.5px,color:#1c2547
     class S0 green
     class S1 yellow
     class S2 orange
     class S3 red
 ```
 
+## 🛠️ 기술 스택
+
+| 구분 | 기술 |
+| --- | --- |
+| 📱 기사 앱 | Flutter 3.44 · ML Kit Face Detection · flutter_tts · speech_to_text · 카카오맵 WebView |
+| 🖥️ API 서버 | Python 3.11 · FastAPI · MediaPipe Face Landmarker · OpenCV · JWT |
+| 🔐 인증 | Firebase Authentication · 구글 로그인 (id_token 검증) · 이메일 가입 (Argon2 해시) · Gmail SMTP 인증 메일 |
+| 🗄️ 데이터베이스 | MySQL · ChromaDB |
+| 🧠 AI 모델 | PyTorch CNN ResNet18 · Colab T4 · Gemini 3.5 flash-lite · gemini-embedding-2 |
+| 💻 관리자 웹 | HTML · JavaScript (`admin.html` · `api.js`) |
+| 🔗 외부 API · 데이터 | 카카오모빌리티 길찾기 · 공공데이터 졸음쉼터 · AI-Hub · MRL · 국가법령정보센터 |
+| 🤝 협업 · 배포 | GitHub · Railway · Weights & Biases · Notion · Slack |
+
 ## 📊 성능 평가 (KPI)
 
-### KPI 요약
-
 | KPI | 목표 | 결과 | 판정 |
-| --- | --- | --- | :---: |
-| ① 눈 판정 정확도 | 판정 방식 비교 후 채택 · 진짜 졸음 오취소 0건 | CNN (548) 반쯤 감은 눈 포함 94.2% · 오취소 0/159 | ✅ 달성 |
-| ② 경고 지연 시간 | 졸음 의심 ⇒ 경고 0.5초 이내 | 평균 0.21초 · 최대 0.26초 (20/20) | ✅ 달성 |
-| ③ 단계 전환 정확도 | 필수 시나리오 12개 전부 통과 | 12/12 (+ 추가 16개 통과) | ✅ 달성 |
-| ④ RAG 도입 효과 | 지어낸 조문 0건 · 정답률 향상 | 정답률 16% ⇒ 94% · 지어낸 조항 26 ⇒ 0 | ✅ 달성 |
-| ⑤ 음성 인식 | 주행 소음 속 90% 이상 | 조용한 곳 95% · 주행 소음 67% | ⚠️ 일부 미달 |
-| ⑥ 서버 전송량 | 1초마다 전송 대비 90% 감소 | 1,800장 ⇒ 180장 · 81.4MB ⇒ 8.1MB | ✅ 달성 |
-
-> 👇 KPI별 측정 방법 · 상세 결과는 아래 항목을 펼쳐서 확인
+| --- | --- | --- | --- |
+| ① 눈 판정 정확도 | 판정 방식 비교 후 채택 · 진짜 졸음 오취소 0건 | CNN (548) 반쯤 감은 눈 포함 **94.2%** · 오취소 0/159 | ✅ 달성 |
+| ② 경고 지연 시간 | 졸음 의심 ⇒ 경고 0.5초 이내 | 평균 **0.21초** · 최대 0.26초 (20/20) | ✅ 달성 |
+| ③ 단계 전환 정확도 | 필수 시나리오 12개 전부 통과 | **12/12** (+ 추가 16개 통과) | ✅ 달성 |
+| ④ RAG 도입 효과 | 지어낸 조문 0건 · 정답률 향상 | 정답률 16% ⇒ **94%** · 지어낸 조항 26 ⇒ 0 | ✅ 달성 |
+| ⑤ 음성 인식 | 주행 소음 속 90% 이상 | 조용한 곳 95% · 주행 소음 **67%** | ⚠️ 일부 미달 |
+| ⑥ 서버 전송량 | 1초마다 전송 대비 90% 감소 | 1,800장 ⇒ 180장 · 81.4MB ⇒ 8.1MB (**90%↓**) | ✅ 달성 |
 
 <details>
-<summary><b>KPI ① 눈 판정 정확도</b> — CNN (548) 94.2% · 오취소 0/159</summary>
-
-<br>
+<summary><b>① 눈 판정 정확도</b></summary>
 
 | 판정 방식 | 완전히 감음 | 반쯤 감은 눈 포함 |
-| --- | :---: | :---: |
-| 앱 EAR < 0.2 | 71.1% | 64.9% |
-| 앱 ML Kit < 0.4 | 100% | 88.8% |
-| 서버 EAR < 0.23 | 100% | 89.6% |
+| --- | --- | --- |
+| 앱 EAR (0.2 미만) | 71.1% | 64.9% |
+| 앱 ML Kit (0.4 미만) | 100% | 88.8% |
+| 서버 EAR (0.23 미만) | 100% | 89.6% |
 | CNN (MRL) | 100% | 90.1% |
 | **CNN (548) · 채택** | **100%** | **94.2%** |
 
@@ -291,7 +276,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -303,7 +288,7 @@ xychart-beta horizontal
 ```
 
 - 측정 데이터: 팀 사진 · 영상 428장 (학습 미사용)
-- 지표 = 균형 정확도 (감음 재현율 + 뜸 재현율) ÷ 2
+- 지표: 균형 정확도 = (감음 재현율 + 뜸 재현율) ÷ 2
 - 결과 반영: 앱 = ML Kit 확률 · 서버 = EAR + CNN (548) 이중 확인
 - 서버 취소 규칙 안정성: 감은 눈 잘못 취소 **0/159** · AI-Hub 548 감은 눈 잘못 취소 0/900
 
@@ -317,20 +302,18 @@ xychart-beta horizontal
 </details>
 
 <details>
-<summary><b>KPI ② 경고 지연 시간</b> — 평균 0.21초 · 최대 0.26초</summary>
-
-<br>
+<summary><b>② 경고 지연 시간</b></summary>
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63, #b4bdd0', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2, #c3cdee', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
-    title "② 경고 지연 시간 (초)"
+    title "경고 지연 시간 (초)"
     x-axis ["목표", "실제 평균", "사진 변환", "서버 왕복", "화면"]
     y-axis "초" 0 --> 0.5
     bar [0.5, 0.21, 0, 0, 0]
@@ -344,9 +327,7 @@ xychart-beta horizontal
 </details>
 
 <details>
-<summary><b>KPI ③ 단계 전환 정확도</b> — 필수 시나리오 12/12 통과</summary>
-
-<br>
+<summary><b>③ 단계 전환 정확도</b></summary>
 
 | 구분 | 필수 시나리오 (12개) |
 | --- | --- |
@@ -360,13 +341,13 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#5b6f99'
+    'lineColor': '#8599b1'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① 채점 기준 정의</b><br/><small>시나리오별 정답 단계</small>"] --> B["<b>② 가상 기사 생성</b><br/><small>독립 테스트 계정</small>"] --> C["<b>③ 시나리오 전송</b><br/><small>졸음 · 정차 · 퀴즈 요청</small>"] --> D["<b>④ 응답 수신</b><br/><small>단계 · 출발 거절 · 로그 건수</small>"] --> E["<b>⑤ 자동 대조</b><br/><small>정답과 100% 일치 시 통과</small>"]
-    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
+    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
     class A,B,C,D,E gray
 ```
 
@@ -375,12 +356,10 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>KPI ④ RAG 도입 효과</b> — 정답률 16% ⇒ 94% · 지어낸 조항 0개</summary>
-
-<br>
+<summary><b>④ RAG 도입 효과</b></summary>
 
 | 비교 | LLM만 | LLM + RAG |
-| --- | :---: | :---: |
+| --- | --- | --- |
 | 지어낸 조항 (답 159개 중) | 26개 | **0개** |
 | 자료로 답할 질문 정답률 | 16% | **94%** |
 | 범위 외 질문 [모름] 응답 | 38% | 74% |
@@ -392,7 +371,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 400 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 400 }
   }
 }}%%
 xychart-beta
@@ -409,16 +388,14 @@ xychart-beta
 </details>
 
 <details>
-<summary><b>KPI ⑤ 음성 인식</b> — 조용한 곳 95% · 주행 소음 67% (일부 미달)</summary>
-
-<br>
+<summary><b>⑤ 음성 인식</b></summary>
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#2f3e63', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2', 'width': 420 }
   }
 }}%%
 xychart-beta
@@ -435,25 +412,23 @@ xychart-beta
 | 주행 소음 | **67%** (목표 90% 미달) |
 | 적용한 대책 | 듣는 시간 7초 ⇒ 10초 · 오류 시 다시 듣기 · 기준 80% ⇒ 70% · 덧셈 문제 제외 |
 
-- 미달 영향: 깨어 있어도 인식 실패 시 퀴즈 실패 ⇒ 단계 상승 가능 · 향후 소음 환경 추가 시험 필요
+- 미달 영향: 깨어 있어도 인식 실패 시 퀴즈 실패 ⇒ 단계 상승 가능 · 소음 환경 추가 시험 필요
 
 </details>
 
 <details>
-<summary><b>KPI ⑥ 서버 전송량</b> — 1,800장 ⇒ 180장 · 90% 감소</summary>
-
-<br>
+<summary><b>⑥ 서버 전송량</b></summary>
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#b4bdd0, #2f3e63', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
-    title "⑥ 30분 운행 사진 수 (장)"
+    title "30분 운행 사진 수 (장)"
     x-axis ["1초마다 전송", "졸음 가드"]
     y-axis "장" 0 --> 2000
     bar [1800, 0]
@@ -466,96 +441,12 @@ xychart-beta horizontal
 
 </details>
 
-## 🔄 개발 과정
-
-### 1️⃣ 요구사항
-
-<details>
-<summary><b>기능 요구사항 FR-01 ~ FR-10 펼치기</b></summary>
-
-<br>
-
-| ID | 영역 | 기능 요구사항 | 우선 |
-| --- | --- | --- | :---: |
-| FR-01 | 인증 | 사번 회원가입 · 로그인 | P0 |
-| FR-02 | 개인화 | 출발 전 개인 눈 기준 측정 (5초) | P1 |
-| FR-03 | 1차 판정 | 연속 감김 1.5초 · PERCLOS 15% · 고개 숙임 3초 | P0 |
-| FR-04 | 2차 판정 | CNN + EAR 재판정 · 확실히 뜬 눈은 취소 | P0 |
-| FR-05 | 단계 경고 | 10분 내 졸음 횟수 ⇒ 0 ~ 3단계 화면 · 음성 | P0 |
-| FR-06 | 각성 확인 | 2단계 음성 퀴즈 · 2회 실패 시 단계 상승 | P1 |
-| FR-07 | 해제 | 정차 ⇒ 15분 휴식 ⇒ 1단계 / 조치완료 ⇒ 0단계 | P0 |
-| FR-08 | 예방 | 2시간 연속 운전 휴게 알림 · 미준수 기록 | P1 |
-| FR-09 | 관제 | 실시간 경고 · 긴급 알림 · AI 보고서 | P0 |
-| FR-10 | 부가 | 졸음쉼터 안내 · 규정 도우미 · 운행 기록 · 통계 | P2 |
-
-</details>
-
-- P0 필수 · P1 차별점 · P2 부가 ⇒ **전부 구현**
-- 비기능 요구사항
-  - 정확성 · 성능 · 신뢰성 · 사용성 · 효율성 ⇒ KPI ① ~ ⑥으로 검증
-  - 보안 (사진 즉시 삭제 · JWT · 해시) · 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영
-
-### 2️⃣ 주요 결정
-
-```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#5b6f99'
-  },
-  'flowchart': { 'wrappingWidth': 500 }
-}}%%
-flowchart LR
-    T1["<b>10/13</b><br/><small>폰 ML Kit 사용 확정</small>"] --> T2["<b>10/28</b><br/><small>CNN 서버 채택</small>"] --> T3["<b>10/29</b><br/><small>운전 중 음성 퀴즈</small>"] --> T4["<b>11/03</b><br/><small>컬러 사진 CNN 교체</small>"] --> T5["<b>11/04</b><br/><small>RAG 임베딩 교체</small>"] --> T6["<b>11/16</b><br/><small>규칙 경고 · AI 보고 분리</small>"] --> T7["<b>11/19</b><br/><small>따라 말하기 퀴즈 한정</small>"]
-    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
-    class T1,T2,T3,T4,T5,T6,T7 gray
-```
-
-### 3️⃣ 브랜치 전략 · 배포
-
-```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#5b6f99'
-  },
-  'flowchart': { 'wrappingWidth': 500 }
-}}%%
-flowchart LR
-    A["<b>a-face</b><br/><small>김세호</small>"]
-    B["<b>b-llm</b><br/><small>장수연</small>"]
-    C["<b>c-app</b><br/><small>전지혜</small>"]
-    D["<b>d-admin</b><br/><small>권덕윤</small>"]
-    M["<b>main</b><br/><small>박은비 병합</small>"]
-    RW["<b>Railway</b><br/><small>자동 빌드 · 배포</small>"]
-    A & B & C & D --> M --> RW
-    classDef gray fill:#f5f7fb,stroke:#b4bdd0,stroke-width:1.5px,color:#212529
-    classDef blue fill:#e3e8f2,stroke:#2f3e63,stroke-width:1.5px,color:#212529
-    class A,B,C,D gray
-    class M,RW blue
-```
-
-- 담당별 브랜치 개발 ⇒ `main` 병합 ⇒ Railway 자동 배포
-- 일정 · 업무 · 회의 기록 = Notion · 실험 기록 = Weights & Biases · 소통 = Slack
-
 ## 🚀 시작하기
-
-### 사전 준비
-
-| 항목 | 내용 |
-| --- | --- |
-| Python | 3.11 |
-| Flutter | 3.44 |
-| MySQL | 빈 DB `sleep_detector` (utf8mb4) · 테이블 자동 생성 |
-
-### 설치 · 실행
 
 ```bash
 git clone https://github.com/eunbipark0223-max/sleep_detector.git
 
-# 🖥️ 서버
+# 서버
 cd sleep_detector/sleep_detector_api
 py -3.11 -m venv venv
 venv\Scripts\activate
@@ -563,20 +454,26 @@ pip install -r requirements.txt      # torch CPU 포함
 copy .env.example .env               # DB · SECRET_KEY · GEMINI_API_KEY · SMTP 등 입력
 python main.py                       # http://127.0.0.1:8000/docs
 
-# 📱 앱
+# 앱
 cd ../sleep_detector_app
 flutter pub get
 flutter run
 ```
 
+| 준비물 | 내용 |
+| --- | --- |
+| MySQL | 빈 DB `sleep_detector` (utf8mb4) · 테이블은 서버 시작 시 자동 생성 |
+| 눈 판정 모델 | `eye_cnn_548.pt` · `face_landmarker.task` = 저장소 포함 |
+| `google-services.json` | GitHub 미포함 · 팀 드라이브 공유 |
+| 실기기 실행 | `flutter run --dart-define=API_BASE_URL=http://(PC IP):8000` (에뮬레이터 기본 `10.0.2.2:8000`) |
+| 구글 로그인 | Firebase에 내 PC SHA-1 등록 (Gradle `signingReport`) |
+
 > [!TIP]
-> - 눈 판정 모델 (`eye_cnn_548.pt` · `face_landmarker.task`) = 저장소 포함
-> - `google-services.json` = GitHub 미포함 · 팀 드라이브 공유
-> - 환경 변수 · 실기기 실행 · 오류 해결 = README (api) · README (app)
+> ML Kit · STT는 에뮬레이터에서 부정확 ⇒ 안드로이드 실기기 시험 필수 · 환경 변수 · 오류 해결은 [서버 README](sleep_detector_api/README.md) · [앱 README](sleep_detector_app/README.md)
 
 ## 📁 프로젝트 구조
 
-```
+```txt
 sleep_detector/
 ├── sleep_detector_api/      🖥️ 서버 (FastAPI + MySQL)
 │   ├── main.py · config.py  서버 시작점 · 기준값
@@ -589,30 +486,125 @@ sleep_detector/
 │   └── tools/               KPI · 시연 스크립트
 ├── sleep_detector_app/      📱 운전자 앱 (Flutter)
 │   └── lib/                 screens · services · models · widgets · tools
-└── notebooks/               📓 CNN 학습 · KPI 노트북 (Colab)
+└── notebooks/               📓 CNN 학습 · KPI 노트북 (Colab) · 데이터 준비 스크립트 (PC)
 ```
 
-> [!WARNING]
-> `.env` · `uploads/` (얼굴 사진) · `google-services.json` · 학습 데이터 = 보안 · 데이터 이용 약관 문제로 GitHub 미업로드
+| 문서 | 내용 |
+| --- | --- |
+| [`sleep_detector_api/README.md`](sleep_detector_api/README.md) | 실행 환경 · DB · API 명세 · 관리자 웹 · 졸음 판정 · CNN · AI · 보안 · 모듈 상세 |
+| [`sleep_detector_app/README.md`](sleep_detector_app/README.md) | 실행 환경 · 화면 · 단계별 경고 · 눈 판정 · 서버 통신 · 음성 · 코드 구성 |
+| [`notebooks/README.md`](notebooks/README.md) | CNN 학습 · 실험 · KPI 노트북 · AI-Hub 준비 · 졸음쉼터 데이터 |
+| `sleep_detector_api/ml_models/README.md` | 서버 모델 파일 · 담당 · 사용 여부 |
+| `sleep_detector_api/knowledge/README.md` | RAG 문서 11개 · 형식 규칙 · 이용 조건 |
+
+> [!IMPORTANT]
+> `.env` · `kaggle.json` · `google-services.json` · `uploads/` (얼굴 사진) · 팀 촬영 사진 · 학습 데이터 · 자른 눈 묶음 (`*.npz`) = 보안 · 데이터 이용 약관 (AI-Hub 재배포 금지) 문제로 GitHub 미업로드
+
+## 🗓️ 개발 과정
+
+### 요구사항
+
+| ID | 영역 | 기능 요구사항 | 우선 |
+| --- | --- | --- | --- |
+| FR-01 | 인증 | 사번 회원가입 · 로그인 | P0 |
+| FR-02 | 개인화 | 출발 전 개인 눈 기준 측정 (5초) | P1 |
+| FR-03 | 1차 판정 | 연속 감김 1.5초 · PERCLOS 15% · 고개 숙임 3초 | P0 |
+| FR-04 | 2차 판정 | CNN + EAR 재판정 · 확실히 뜬 눈은 취소 | P0 |
+| FR-05 | 단계 경고 | 10분 내 졸음 횟수 ⇒ 0 \~ 3단계 화면 · 음성 | P0 |
+| FR-06 | 각성 확인 | 2단계 음성 퀴즈 · 2회 실패 시 단계 상승 | P1 |
+| FR-07 | 해제 | 정차 ⇒ 15분 휴식 ⇒ 1단계 / 조치완료 ⇒ 0단계 | P0 |
+| FR-08 | 예방 | 2시간 연속 운전 휴게 알림 · 미준수 기록 | P1 |
+| FR-09 | 관제 | 실시간 경고 · 긴급 알림 · AI 보고서 | P0 |
+| FR-10 | 부가 | 졸음쉼터 안내 · 규정 도우미 · 운행 기록 · 통계 | P2 |
+
+- P0 필수 · P1 차별점 · P2 부가 ⇒ **전부 구현**
+- 비기능 요구사항: 정확성 · 성능 · 신뢰성 · 사용성 · 효율성 ⇒ KPI ① \~ ⑥으로 검증 · 보안 (사진 즉시 삭제 · JWT · 해시) · 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영
+
+### 주요 결정
+
+```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
+    'lineColor': '#8599b1'
+  },
+  'flowchart': { 'wrappingWidth': 500 }
+}}%%
+flowchart LR
+    T1["<b>10/13</b><br/><small>폰 ML Kit 사용 확정</small>"] --> T2["<b>10/28</b><br/><small>CNN 서버 채택</small>"] --> T3["<b>10/29</b><br/><small>운전 중 음성 퀴즈</small>"] --> T4["<b>11/03</b><br/><small>컬러 사진 CNN 교체</small>"] --> T5["<b>11/04</b><br/><small>RAG 임베딩 교체</small>"] --> T6["<b>11/16</b><br/><small>규칙 경고 · AI 보고 분리</small>"] --> T7["<b>11/19</b><br/><small>따라 말하기 퀴즈 한정</small>"]
+    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    class T1,T2,T3,T4,T5,T6,T7 gray
+```
+
+### 브랜치 전략 · 배포
+
+```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
+    'lineColor': '#8599b1'
+  },
+  'flowchart': { 'wrappingWidth': 500 }
+}}%%
+flowchart LR
+    A["<b>a-face</b><br/><small>김세호</small>"]
+    B["<b>b-llm</b><br/><small>장수연</small>"]
+    C["<b>c-app</b><br/><small>전지혜</small>"]
+    D["<b>d-admin</b><br/><small>권덕윤</small>"]
+    M["<b>main</b><br/><small>박은비 병합</small>"]
+    RW["<b>Railway</b><br/><small>자동 빌드 · 배포</small>"]
+    A & B & C & D --> M --> RW
+    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    class A,B,C,D gray
+    class M,RW blue
+```
+
+<details>
+<summary><b>🤝 협업 규칙</b></summary>
+
+| 항목 | 규칙 |
+| --- | --- |
+| 파일 머리 주석 | 모든 파일 맨 위 = 담당 · 우선순위 (P0 필수 · P1 차별점 · P2 부가) · 하는 일 · 이름 약속 |
+| 이름 약속 | 다른 파일이 부르는 함수 이름 · JSON 칸 이름 변경 금지 (서버 schema ⇔ 앱 models ⇔ 모의 서버) |
+| 담당 표기 | 주석의 A = 김세호 · B = 장수연 · C = 전지혜 · D = 권덕윤 · 팀장 = 박은비 |
+| 패키지 버전 | 서버 `requirements.txt` = 실제 설치 · 실행 버전 `==` 고정 · 새 패키지는 팀장과 정한 뒤 추가 |
+| 모의 서버 | `mock_server.py` = 진짜 서버와 같은 주소 · 응답 모양 ⇒ 앱은 주소만 바꿔 전환 |
+| 실험 | 합격선 · 판정 규칙을 결과 보기 전 커밋 ⇒ 결과 보고 기준 변경 X |
+| 기록 | 일정 · 회의 · 결정 = Notion · 실험 숫자 = W&B (사진 X) · 소통 = Slack |
+
+</details>
+
+## 👥 팀원
+
+<table>
+  <tr>
+    <td align="center" width="20%"><a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png" width="90" /><br/><b>박은비</b></a><br/><sub>PM · <code>main</code></sub></td>
+    <td align="center" width="20%"><a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png" width="90" /><br/><b>김세호</b></a><br/><sub><code>a-face</code></sub></td>
+    <td align="center" width="20%"><a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png" width="90" /><br/><b>장수연</b></a><br/><sub><code>b-llm</code></sub></td>
+    <td align="center" width="20%"><a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png" width="90" /><br/><b>전지혜</b></a><br/><sub><code>c-app</code></sub></td>
+    <td align="center" width="20%"><a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png" width="90" /><br/><b>권덕윤</b></a><br/><sub><code>d-admin</code></sub></td>
+  </tr>
+</table>
+
+| 이름 | 브랜치 | 담당 업무 |
+| --- | --- | --- |
+| **박은비** (PM) | `main` | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
+| **김세호** | `a-face` | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
+| **장수연** | `b-llm` | EDA · CNN 학습 · 실험 · LLM · RAG · 규정 도우미 · 음성 퀴즈 출제 · 채점 · 졸음쉼터 지도 |
+| **전지혜** | `c-app` | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
+| **권덕윤** | `d-admin` | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
 
 ## 🔭 한계 및 향후 개선
 
 | 영역 | 한계 | 현재 대응 | 향후 개선 |
 | --- | --- | --- | --- |
 | 감지 | 시선만 아래 · 선글라스 | 고개 숙임 규칙 일부 보완 · 선글라스 미해결 | 외장 IR 카메라 선택 사양 연동 |
-|  | 야간 · 역광 (적외선 없음) | 야간 미검증 | 야간 · 저조도 컬러 영상 수집 후 재학습 |
-|  | 정면 위주 감지 | 카메라 확인 음성 안내 | 실제 차량 거치 각도 반영 |
-|  | 반쯤 감은 눈 | 10초마다 1장 서버 판정 | 뜸 · 반쯤 · 감음 3분류 학습 |
+| 감지 | 야간 · 역광 (적외선 없음) | 야간 미검증 | 야간 · 저조도 컬러 영상 수집 후 재학습 |
+| 감지 | 정면 위주 감지 | 카메라 확인 음성 안내 | 실제 차량 거치 각도 반영 |
+| 감지 | 반쯤 감은 눈 | 10초마다 1장 서버 판정 | 뜸 · 반쯤 · 감음 3분류 학습 |
 | 검증 | 실제 차량 촬영 · 시험 불가 | 팀원 실제 사진 · 영상 활용 | 실차 촬영 ⇒ 학습 ⇒ 시연 |
 | 운영 | 정차 GPS 미확인 | 기사 확인 + 서버 시각 검사 | GPS 속도 0 확인 뒤 휴식 인정 |
 | 음성 | 주행 소음 인식 67% | 기준 70% · 다시 듣기 · 따라 말하기만 | 소음 환경 추가 시험 · 기준 재설계 |
-
-## 👥 팀 소개
-
-| | 이름 | 브랜치 | 담당 업무 |
-| :---: | --- | :---: | --- |
-| <a href="https://github.com/eunbipark0223-max"><img src="https://github.com/eunbipark0223-max.png?size=80" width="48"></a> | **박은비 (PM)**<br><sub>[@eunbipark0223-max](https://github.com/eunbipark0223-max)</sub> | `main` | 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent) · 운행 · 퀴즈 API · TTS · STT · 배포 · 병합 |
-| <a href="https://github.com/ccanna95168-hash"><img src="https://github.com/ccanna95168-hash.png?size=80" width="48"></a> | **김세호**<br><sub>[@ccanna95168-hash](https://github.com/ccanna95168-hash)</sub> | `a-face` | 앱 ML Kit 판정 · 서버 EAR · CNN 확인 및 정확도 측정 · 졸음 단계 규칙 |
-| <a href="https://github.com/syeonris72"><img src="https://github.com/syeonris72.png?size=80" width="48"></a> | **장수연**<br><sub>[@syeonris72](https://github.com/syeonris72)</sub> | `b-llm` | EDA · CNN 학습 · 실험 · LLM · RAG · 규정 도우미 · 음성 퀴즈 출제 · 채점 · 졸음쉼터 지도 |
-| <a href="https://github.com/jihye-jeon2"><img src="https://github.com/jihye-jeon2.png?size=80" width="48"></a> | **전지혜**<br><sub>[@jihye-jeon2](https://github.com/jihye-jeon2)</sub> | `c-app` | 앱 UI/UX · 디자인 시스템 · 운행 · 경고 · 로그인 화면 · 서버 통신 |
-| <a href="https://github.com/dukyoon13"><img src="https://github.com/dukyoon13.png?size=80" width="48"></a> | **권덕윤**<br><sub>[@dukyoon13](https://github.com/dukyoon13)</sub> | `d-admin` | DB API · 관리자 웹 · 메일 인증 · 개인정보 보호 · 앱 개발용 모의 서버 |
