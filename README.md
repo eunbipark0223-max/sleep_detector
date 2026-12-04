@@ -44,7 +44,7 @@
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2, #c3cdee', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#5b76b8, #d5def2', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -60,7 +60,7 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 330 }
   }
 }}%%
 xychart-beta
@@ -76,7 +76,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2', 'width': 330 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#5b76b8', 'width': 330 }
   }
 }}%%
 xychart-beta
@@ -131,7 +131,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -165,9 +165,9 @@ flowchart LR
     APP -->|구글 로그인| FB
     ADM -->|구글 로그인| FB
     R -->|id_token 검증| FB
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
-    classDef yellow fill:#fff6da,stroke:#e8c25a,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
+    classDef yellow fill:#faf3dc,stroke:#d9b85c,stroke-width:1.5px,color:#1e293b
     class A1,A2,A3,A4,A5,GM,KK,DB,FB gray
     class R,S1,S2,S3,S4 blue
     class ADM yellow
@@ -180,7 +180,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -194,8 +194,8 @@ flowchart LR
     F["<b>⑥ 관리자 웹</b><br/><small>긴급 알림 · 보고서<br/>[조치완료] ⇒ 0단계</small>"]
     A -->|의심 사진 1장| B -->|졸음 확정| C --> D
     C --> E --> F
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,D,F gray
     class B,C,E blue
 ```
@@ -209,7 +209,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -223,10 +223,10 @@ flowchart LR
     S1 -.->|10분 졸음 없음| S0
     S2 -.->|휴식 15분| S1
     S3 -.->|관리자 조치완료| S0
-    classDef green fill:#ebfbee,stroke:#40c057,stroke-width:1.5px,color:#1c2547
-    classDef yellow fill:#fff6da,stroke:#e8c25a,stroke-width:1.5px,color:#1c2547
-    classDef orange fill:#fff4e6,stroke:#ff922b,stroke-width:1.5px,color:#1c2547
-    classDef red fill:#fff5f5,stroke:#fa5252,stroke-width:1.5px,color:#1c2547
+    classDef green fill:#e7f4ec,stroke:#529e6c,stroke-width:1.5px,color:#1e293b
+    classDef yellow fill:#faf3dc,stroke:#d9b85c,stroke-width:1.5px,color:#1e293b
+    classDef orange fill:#faece0,stroke:#d98a4e,stroke-width:1.5px,color:#1e293b
+    classDef red fill:#f9e6e6,stroke:#c95b5b,stroke-width:1.5px,color:#1e293b
     class S0 green
     class S1 yellow
     class S2 orange
@@ -239,11 +239,11 @@ flowchart LR
 | --- | --- |
 | 기사 앱 | ![Flutter](https://img.shields.io/badge/Flutter-3.44-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=02569B) ![Dart](https://img.shields.io/badge/Dart-SDK-555555?style=flat-square&logo=dart&logoColor=white&labelColor=0175C2) ![ML Kit](https://img.shields.io/badge/ML%20Kit-Face%20Detection-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![flutter_tts](https://img.shields.io/badge/flutter__tts-TTS-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=0277BD) ![speech_to_text](https://img.shields.io/badge/speech__to__text-STT-555555?style=flat-square&logo=dart&logoColor=white&labelColor=1565C0) ![Kakao Map](https://img.shields.io/badge/Kakao%20Map-WebView-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00) |
 | API 서버 | ![Python](https://img.shields.io/badge/Python-3.11-555555?style=flat-square&logo=python&logoColor=white&labelColor=3776AB) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-555555?style=flat-square&logo=fastapi&logoColor=white&labelColor=009688) ![OpenCV](https://img.shields.io/badge/OpenCV-Vision-555555?style=flat-square&logo=opencv&logoColor=white&labelColor=5C3EE8) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7) ![JWT](https://img.shields.io/badge/JWT-Auth-555555?style=flat-square&logo=jsonwebtokens&logoColor=white&labelColor=222222) |
-| 인증 | ![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28) ![Google](https://img.shields.io/badge/Google-OAuth%20%2F%20id__token-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![Argon2](https://img.shields.io/badge/Argon2-Password%20Hash-555555?style=flat-square&labelColor=2B2D42) ![Gmail SMTP](https://img.shields.io/badge/Gmail-SMTP-555555?style=flat-square&logo=gmail&logoColor=white&labelColor=EA4335) |
-| 데이터베이스 | ![MySQL](https://img.shields.io/badge/MySQL-8-555555?style=flat-square&logo=mysql&logoColor=white&labelColor=4479A1) ![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20DB-555555?style=flat-square&labelColor=4264D2) |
+| 인증 | ![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28) ![Google](https://img.shields.io/badge/Google-OAuth%20%2F%20id__token-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![Argon2](https://img.shields.io/badge/Argon2-Password%20Hash-555555?style=flat-square&logo=jsonwebtokens&logoColor=white&labelColor=2B2D42) ![Gmail SMTP](https://img.shields.io/badge/Gmail-SMTP-555555?style=flat-square&logo=gmail&logoColor=white&labelColor=EA4335) |
+| 데이터베이스 | ![MySQL](https://img.shields.io/badge/MySQL-8-555555?style=flat-square&logo=mysql&logoColor=white&labelColor=4479A1) ![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20DB-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=4264D2) |
 | AI 모델 | ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C) ![Gemini](https://img.shields.io/badge/Gemini-RAG%20·%20Agent-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=4264D2) ![Colab](https://img.shields.io/badge/Colab-T4-555555?style=flat-square&logo=googlecolab&logoColor=black&labelColor=F9AB00) ![Gemini 3.5 flash-lite](https://img.shields.io/badge/Gemini%203.5-flash--lite-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=0288D1) ![gemini-embedding-2](https://img.shields.io/badge/gemini--embedding--2-Embedding-555555?style=flat-square&logo=googlegemini&logoColor=white&labelColor=00897B) |
 | 관리자 웹 | ![HTML5](https://img.shields.io/badge/HTML5-Web-555555?style=flat-square&logo=html5&logoColor=white&labelColor=E34F26) ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-555555?style=flat-square&logo=javascript&logoColor=black&labelColor=F7DF1E) (`admin.html` · `api.js`) |
-| 외부 API · 데이터 | ![Kakao Mobility](https://img.shields.io/badge/Kakao%20Mobility-길찾기%20API-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00) ![공공데이터포털](https://img.shields.io/badge/공공데이터-졸음쉼터-555555?style=flat-square&labelColor=0052A4) ![AI-Hub](https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&labelColor=1E40AF) ![MRL](https://img.shields.io/badge/MRL-Eye%20Dataset-555555?style=flat-square&labelColor=334155) ![국가법령정보센터](https://img.shields.io/badge/국가법령정보센터-법령%20데이터-555555?style=flat-square&labelColor=0F766E) |
+| 외부 API · 데이터 | ![Kakao Mobility](https://img.shields.io/badge/Kakao%20Mobility-길찾기%20API-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00) ![공공데이터포털](https://img.shields.io/badge/공공데이터-졸음쉼터-555555?style=flat-square&logo=google&logoColor=white&labelColor=0052A4) ![AI-Hub](https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&logo=google&logoColor=white&labelColor=1E40AF) ![MRL](https://img.shields.io/badge/MRL-Eye%20Dataset-555555?style=flat-square&logo=google&logoColor=white&labelColor=334155) ![국가법령정보센터](https://img.shields.io/badge/국가법령정보센터-법령%20데이터-555555?style=flat-square&logo=google&logoColor=white&labelColor=0F766E) |
 | 협업 · 배포 | ![GitHub](https://img.shields.io/badge/GitHub-Repo-555555?style=flat-square&logo=github&logoColor=white&labelColor=181717) ![Railway](https://img.shields.io/badge/Railway-Deploy-555555?style=flat-square&logo=railway&logoColor=white&labelColor=222222) ![Weights & Biases](https://img.shields.io/badge/W%26B-Experiment-555555?style=flat-square&logo=weightsandbiases&logoColor=black&labelColor=FFBE00) ![Notion](https://img.shields.io/badge/Notion-Docs-555555?style=flat-square&logo=notion&logoColor=white&labelColor=111111) ![Slack](https://img.shields.io/badge/Slack-Chat-555555?style=flat-square&logo=slack&logoColor=white&labelColor=4264D2) |
 
 ## ℹ️ 성능 평가 (KPI)
@@ -273,7 +273,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -306,7 +306,7 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2, #c3cdee', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#5b76b8, #d5def2', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -338,13 +338,13 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① 채점 기준 정의</b><br/><small>시나리오별 정답 단계</small>"] --> B["<b>② 가상 기사 생성</b><br/><small>독립 테스트 계정</small>"] --> C["<b>③ 시나리오 전송</b><br/><small>졸음 · 정차 · 퀴즈 요청</small>"] --> D["<b>④ 응답 수신</b><br/><small>단계 · 출발 거절 · 로그 건수</small>"] --> E["<b>⑤ 자동 대조</b><br/><small>정답과 100% 일치 시 통과</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 ```
 
@@ -368,7 +368,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 400 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 400 }
   }
 }}%%
 xychart-beta
@@ -392,7 +392,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta
@@ -421,7 +421,7 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -522,13 +522,13 @@ sleep_detector/
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     T1["<b>10/13</b><br/><small>폰 ML Kit 사용 확정</small>"] --> T2["<b>10/28</b><br/><small>CNN 서버 채택</small>"] --> T3["<b>10/29</b><br/><small>운전 중 음성 퀴즈</small>"] --> T4["<b>11/03</b><br/><small>컬러 사진 CNN 교체</small>"] --> T5["<b>11/04</b><br/><small>RAG 임베딩 교체</small>"] --> T6["<b>11/16</b><br/><small>규칙 경고 · AI 보고 분리</small>"] --> T7["<b>11/19</b><br/><small>따라 말하기 퀴즈 한정</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class T1,T2,T3,T4,T5,T6,T7 gray
 ```
 
@@ -539,7 +539,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -551,12 +551,12 @@ flowchart LR
     M["<b>main</b><br/><small>박은비 병합</small>"]
     RW["<b>Railway</b><br/><small>자동 빌드 · 배포</small>"]
     A & B & C & D --> M --> RW
-    classDef mint fill:#d8e8de,stroke:#2c523a,stroke-width:1.5px,color:#2c523a
-    classDef sky fill:#cde2f7,stroke:#224f7a,stroke-width:1.5px,color:#224f7a
-    classDef lavender fill:#e4d8f0,stroke:#553873,stroke-width:1.5px,color:#553873
-    classDef sand fill:#f3e2b3,stroke:#6e5318,stroke-width:1.5px,color:#6e5318
-    classDef pink fill:#f6d8e4,stroke:#7d3b56,stroke-width:1.5px,color:#7d3b56
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef mint fill:#e7f4ec,stroke:#529e6c,stroke-width:1.5px,color:#1e293b
+    classDef sky fill:#e6f0fa,stroke:#5786b8,stroke-width:1.5px,color:#1e293b
+    classDef lavender fill:#efeaf7,stroke:#7f66a8,stroke-width:1.5px,color:#1e293b
+    classDef sand fill:#faf3dc,stroke:#d9b85c,stroke-width:1.5px,color:#1e293b
+    classDef pink fill:#f9e8ef,stroke:#c4668c,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A mint
     class B sky
     class C lavender
