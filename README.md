@@ -132,7 +132,9 @@ xychart-beta
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
     'lineColor': '#94a3b8',
-    'edgeLabelBackground': '#ffffff'
+    'edgeLabelBackground': '#ffffff',
+    'clusterBkg': '#f8fafc',
+    'clusterBorder': '#cbd5e1'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -250,7 +252,7 @@ flowchart LR
 
 | KPI | 목표 | 결과 | 판정 |
 | --- | --- | --- | --- |
-| 1️⃣ 눈 판정 정확도 | 판정 방식 비교 후 채택 · 진짜 졸음 오취소 0건 | CNN (548) 반쯤 감은 눈 포함 **94.2%** · 오취소 0/159 | ✅ 달성 |
+| 1️⃣ 눈 판정 정확도 | 판정 방식 비교 후 채택 · 진짜 졸음 오취소 0건 | CNN (AI-Hub 안구 움직임 영상 데이터) 반쯤 감은 눈 포함 **94.2%** · 오취소 0/159 | ✅ 달성 |
 | 2️⃣ 경고 지연 시간 | 졸음 의심 ⇒ 경고 0.5초 이내 | 평균 **0.21초** · 최대 0.26초 (20/20) | ✅ 달성 |
 | 3️⃣ 단계 전환 정확도 | 필수 시나리오 12개 전부 통과 | **12/12** (+ 추가 16개 통과) | ✅ 달성 |
 | 4️⃣ RAG 도입 효과 | 지어낸 조문 0건 · 정답률 향상 | 정답률 16% ⇒ **94%** · 지어낸 조항 26 ⇒ **0** | ✅ 달성 |
@@ -265,8 +267,8 @@ flowchart LR
 | 앱 EAR (0.2 미만) | 71.1% | 64.9% |
 | 앱 ML Kit (0.4 미만) | 100% | 88.8% |
 | 서버 EAR (0.23 미만) | 100% | 89.6% |
-| CNN (MRL) | 100% | 90.1% |
-| **CNN (AI-Hub 548) · 채택** | **100%** | **94.2%** |
+| CNN (MRL Eye Dataset) | 100% | 90.1% |
+| **CNN (AI-Hub 안구 움직임 영상 데이터) · 채택** | **100%** | **94.2%** |
 
 ```mermaid
 %%{init: {
@@ -278,7 +280,7 @@ flowchart LR
 }}%%
 xychart-beta horizontal
     title "졸음 놓친 비율 (%)"
-    x-axis ["앱 EAR", "앱 ML Kit", "CNN(미세조정)", "서버 EAR", "CNN(MRL)", "CNN(548)"]
+    x-axis ["앱 EAR", "앱 ML Kit", "CNN(미세조정)", "서버 EAR", "CNN(MRL Eye)", "CNN(AI-Hub 안구 움직임)"]
     y-axis "%" 0 --> 80
     bar [70.1, 22.4, 22, 20.9, 19.8, 0]
     bar [0, 0, 0, 0, 0, 11.6]
@@ -286,8 +288,8 @@ xychart-beta horizontal
 
 - 측정 데이터: 팀 사진 · 영상 428장 (학습 미사용)
 - 지표: 균형 정확도 = (감음 재현율 + 뜸 재현율) ÷ 2
-- 결과 반영: 앱 = ML Kit 확률 · 서버 = EAR + CNN (548) 이중 확인
-- 서버 취소 규칙 안정성: 감은 눈 잘못 취소 **0/159** · AI-Hub 548 감은 눈 잘못 취소 0/900
+- 결과 반영: 앱 = ML Kit 확률 · 서버 = EAR + CNN (AI-Hub 안구 움직임 영상 데이터) 이중 확인
+- 서버 취소 규칙 안정성: 감은 눈 잘못 취소 **0/159** · AI-Hub 안구 움직임 영상 데이터 감은 눈 잘못 취소 0/900
 
 | 조건 | 결과 | 대응 |
 | --- | --- | --- |
@@ -489,11 +491,11 @@ sleep_detector/
 | --- | --- |
 | [`sleep_detector_api/README.md`](sleep_detector_api/README.md) | 실행 환경 · DB · API 명세 · 관리자 웹 · 졸음 판정 · CNN · AI · 보안 · 모듈 상세 |
 | [`sleep_detector_app/README.md`](sleep_detector_app/README.md) | 실행 환경 · 화면 · 단계별 경고 · 눈 판정 · 서버 통신 · 음성 · 코드 구성 |
-| [`notebooks/README.md`](notebooks/README.md) | CNN 학습 · 실험 · KPI 노트북 · AI-Hub 준비 · 졸음쉼터 데이터 |
+| [`notebooks/README.md`](notebooks/README.md) | CNN 학습 · 실험 · KPI 노트북 · AI-Hub 데이터 준비 · 졸음쉼터 데이터 |
 | `sleep_detector_api/ml_models/README.md` | 서버 모델 파일 · 담당 · 사용 여부 |
 | `sleep_detector_api/knowledge/README.md` | RAG 문서 11개 · 형식 규칙 · 이용 조건 |
 
-> `.env` · `kaggle.json` · `google-services.json` · `uploads/` (얼굴 사진) · 팀 촬영 사진 · 학습 데이터 · 자른 눈 묶음 (`*.npz`) = 보안 · 데이터 이용 약관 (AI-Hub 재배포 금지) 문제로 GitHub 미업로드
+> `.env` · `kaggle.json` · `google-services.json` · `uploads/` (얼굴 사진) · 팀 촬영 사진 · 학습 데이터 · 자른 눈 묶음 (`*.npz`) = 보안 · 데이터 이용 약관 (AI-Hub 데이터 재배포 금지) 문제로 GitHub 미업로드
 
 ## ℹ️ 개발 과정
 
