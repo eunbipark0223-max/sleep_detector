@@ -56,7 +56,7 @@
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -67,7 +67,7 @@ flowchart LR
     D["<b>④ 서버 주소</b><br/><small>--dart-define<br/>API_BASE_URL</small>"]
     E["<b>⑤ 실행</b><br/><small>flutter run</small>"]
     A --> B --> C --> D --> E
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 ```
 
@@ -115,7 +115,7 @@ dart run flutter_launcher_icons                              # 앱 아이콘 다
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -135,9 +135,9 @@ flowchart LR
     RS -->|운행 재개| DR
     DR -->|운행 종료| RP["<b>운행 리포트</b><br/><small>drive_report</small>"]
     RP --> HM
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef orange fill:#fff4e6,stroke:#ff922b,stroke-width:1.5px,color:#1c2547
-    classDef red fill:#fff5f5,stroke:#fa5252,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef orange fill:#faece0,stroke:#d98a4e,stroke-width:1.5px,color:#1e293b
+    classDef red fill:#f9e6e6,stroke:#c95b5b,stroke-width:1.5px,color:#1e293b
     class SP,LG,HM,CB,DR,MP,RS,RP gray
     class QZ orange
     class WN red
@@ -262,7 +262,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -279,8 +279,8 @@ flowchart LR
     MS --> SV["<b>서버 /detect</b><br/><small>사진 1장</small>"]
     PC --> SV
     HD --> SV
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class F,M,J,O,U,C,MS,PC,HD gray
     class SV blue
 ```
@@ -341,7 +341,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta
