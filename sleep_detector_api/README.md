@@ -237,7 +237,7 @@ erDiagram
 }}%%
 flowchart LR
     IN["<b>앱 요청</b><br/><small>사진 1장 + reason · closed_sec<br/>perclos · eye_open_prob · 위치</small>"]
-    REST{"<b>휴식 중?</b>"}
+    REST["<b>휴식 중 여부 확인</b>"]
     FACE["<b>① 2차 확인</b><br/><small>face_service<br/>EAR + CNN</small>"]
     CANCEL["<b>취소</b><br/><small>둘 다 확실히 뜸<br/>사진 삭제</small>"]
     STAGE["<b>② 단계 결정</b><br/><small>sleep_state<br/>10분 안 졸음 횟수</small>"]
@@ -517,7 +517,7 @@ flowchart LR
     A["<b>앱 의심 사진</b><br/><small>POST /detect</small>"] --> B["<b>MediaPipe</b><br/><small>얼굴 점 478개</small>"] --> C["<b>눈 점 12개</b><br/><small>좌 6 · 우 6</small>"]
     C --> D["<b>EAR</b><br/><small>눈 세로 ÷ 가로 · 평균 < 0.23 = 감김</small>"]
     C --> E["<b>CNN</b><br/><small>눈 크롭 ⇒ ResNet18 · 감음 확률</small>"]
-    D & E --> F{"<b>둘 다 확실히 뜸?</b>"}
+    D & E --> F["<b>둘 다 확실히 뜸?</b>"]
     F -->|예| G["<b>경고 취소</b><br/><small>사진 즉시 삭제</small>"]
     F -->|아니오| H["<b>졸음 확정</b><br/><small>단계 결정 · 사진 30일 보관</small>"]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
@@ -768,7 +768,7 @@ flowchart LR
 }}%%
 flowchart LR
     T["<b>템플릿 보고서 먼저 저장</b><br/><small>경고와 동시 · 숫자만 채움</small>"] --> AG["<b>Agent</b><br/><small>졸음 기록 조회 · 규정 검색</small>"]
-    AG --> CK{"<b>코드 검사</b><br/><small>숫자 일치 여부</small>"]
+    AG --> CK["<b>코드 검사</b><br/><small>숫자 일치 여부</small>"]
     CK -->|예| AI["<b>AI 보고서로 교체</b>"]
     CK -->|아니오| TP["<b>템플릿 유지</b>"]
     AI & TP --> OUT["<b>관리자 웹 · 앱 운행 리포트</b>"]
