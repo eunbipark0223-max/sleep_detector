@@ -37,7 +37,7 @@
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -48,7 +48,7 @@ flowchart LR
     D["<b>④ DB 생성</b><br/><small>빈 DB sleep_detector</small>"]
     E["<b>⑤ 서버 실행</b><br/><small>python main.py</small>"]
     A --> B --> C --> D --> E
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 ```
 
@@ -218,7 +218,7 @@ erDiagram
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -238,8 +238,8 @@ flowchart LR
     FACE -->|확실히 뜸| CANCEL
     FACE -->|졸음 확정| STAGE --> SAVE --> RES
     SAVE --> BG
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class IN,REST,CANCEL,STAGE,SAVE,RES,BG,SKIP gray
     class FACE blue
 ```
@@ -410,13 +410,13 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① 사번 확인</b><br/><small>/users/employee/check<br/>employees 명단 · 미가입</small>"] --> B["<b>② 전화 인증</b><br/><small>/users/phone/send · verify<br/>시연용 demo_code</small>"] --> C["<b>③ 이메일 인증</b><br/><small>/users/email/send · verify<br/>Gmail SMTP</small>"] --> D["<b>④ 회원가입</b><br/><small>/users/signup<br/>개인정보 동의 필수</small>"] --> E["<b>⑤ 로그인</b><br/><small>/users/login · /users/google<br/>JWT 12시간</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 ```
 
@@ -450,14 +450,14 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① 앱 3단계</b>"] --> B["<b>② 알림 띠 · 알림음</b><br/><small>최대 10초 안</small>"] --> C["<b>③ 경고 상세</b><br/><small>위치 · 보고서 · 연락처</small>"] --> D["<b>④ 기사 전화 · [조치완료]</b>"] --> E["<b>⑤ 앱 0단계</b><br/><small>2초 안 반영</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef red fill:#fff5f5,stroke:#fa5252,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef red fill:#f9e6e6,stroke:#c95b5b,stroke-width:1.5px,color:#1e293b
     class B,C,D,E gray
     class A red
 ```
@@ -496,7 +496,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -507,8 +507,8 @@ flowchart LR
     D & E --> F{"<b>둘 다 확실히 뜸?</b>"}
     F -->|예| G["<b>경고 취소</b><br/><small>사진 즉시 삭제</small>"]
     F -->|아니오| H["<b>졸음 확정</b><br/><small>단계 결정 · 사진 30일 보관</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,B,C,G,H gray
     class D,E,F blue
 ```
@@ -533,7 +533,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta horizontal
@@ -553,7 +553,7 @@ xychart-beta horizontal
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
@@ -565,7 +565,7 @@ flowchart LR
     S4["<b>④ 이미지별 정규화</b><br/><small>평균 0 · 표준편차 1</small>"]
     S5["<b>⑤ CNN</b><br/><small>ResNet18<br/>감음 확률</small>"]
     S0 --> S1 --> S2 --> S3 --> S4 --> S5
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class S0,S1,S2,S3,S4,S5 gray
 ```
 
@@ -593,7 +593,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -606,7 +606,7 @@ flowchart LR
     D -->|실패| F["<b>다시 한번</b><br/><small>기회 2번</small>"]
     F --> C
     F -->|2번 실패| G["<b>3단계</b><br/><small>퀴즈 응답 없음 · 관리자 알림</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E,F,G gray
 ```
 
@@ -665,7 +665,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#c3cdee, #4264d2', 'width': 420 }
+    'xyChart': { 'backgroundColor': 'transparent', 'plotColorPalette': '#d5def2, #5b76b8', 'width': 420 }
   }
 }}%%
 xychart-beta
@@ -686,14 +686,14 @@ xychart-beta
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>① 가설 · 합격선</b><br/><small>결과 전 커밋</small>"] --> B["<b>② Colab 학습</b><br/><small>T4 · 시드 0 / 1</small>"] --> C["<b>③ W&B 기록</b><br/><small>eye-cnn 29개 run</small>"] --> D["<b>④ 후보 1개 선택</b><br/><small>두 시드 모두 감은 눈 취소 0<br/>오경보 3% 이하</small>"] --> E["<b>⑤ 새 시험지 1번</b><br/><small>처음 쓰는 사람</small>"] --> F["<b>⑥ 채택 / 탈락</b>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
     class F blue
 ```
@@ -748,7 +748,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -759,8 +759,8 @@ flowchart LR
     CK -->|예| AI["<b>AI 보고서로 교체</b>"]
     CK -->|아니오| TP["<b>템플릿 유지</b>"]
     AI & TP --> OUT["<b>관리자 웹 · 앱 운행 리포트</b>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class T,CK,TP,OUT gray
     class AG,AI blue
 ```
@@ -781,7 +781,7 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1',
+    'lineColor': '#94a3b8',
     'edgeLabelBackground': '#ffffff'
   },
   'flowchart': { 'wrappingWidth': 500 }
@@ -791,9 +791,9 @@ flowchart LR
     Q4 <--> CH[("<b>Chroma</b><br/><small>chroma_db/</small>")]
     KN["<b>knowledge/</b><br/><small>법령 8조 · 공식 자료 3건</small>"] -->|처음 1번 색인| CH
     Q4 --> L1["<b>⑤ LLM 답변</b><br/><small>gemini-3.5-flash-lite</small>"] --> L2["<b>⑥ 코드 검사</b><br/><small>숫자 ≠ 근거 ⇒ 템플릿</small>"] --> L3["<b>⑦ 답 + 근거 카드</b><br/><small>출처 배지 · 원문</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
-    classDef yellow fill:#fff6da,stroke:#e8c25a,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
+    classDef yellow fill:#faf3dc,stroke:#d9b85c,stroke-width:1.5px,color:#1e293b
     class Q1,Q2,Q3,L2,L3 gray
     class Q4,L1 blue
     class CH,KN yellow
@@ -892,14 +892,14 @@ flowchart LR
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif',
-    'lineColor': '#8599b1'
+    'lineColor': '#94a3b8'
   },
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
     A["<b>앱 · 관리자 웹</b><br/><small>메일 계정 없음</small>"] --> B["<b>우리 서버</b><br/><small>.env 계정 · 횟수 확인</small>"] --> C["<b>구글 SMTP</b><br/><small>TLS · 인증서 검증</small>"] --> D["<b>받은 메일함</b><br/><small>6자리 인증번호</small>"]
-    classDef gray fill:#f4f6fd,stroke:#c3cdee,stroke-width:1.5px,color:#1c2547
-    classDef blue fill:#e3e9fb,stroke:#4264d2,stroke-width:1.5px,color:#1c2547
+    classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
+    classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,C,D gray
     class B blue
 ```
