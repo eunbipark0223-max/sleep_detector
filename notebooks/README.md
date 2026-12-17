@@ -64,7 +64,6 @@ flowchart LR
 | `eye_cnn.ipynb` | 장수연 | P2 | MRL Eye Dataset ⇒ AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 ⇒ AI-Hub 안구 움직임 영상 데이터 단계별 CNN 학습 · 검증 · 실험 | `eye_cnn.pt` · `eye_cnn_aihub.pt` · `eye_cnn_548.pt` |
 | `eye_personal.ipynb` | 장수연 | — | 내 뜬 눈 · 감은 눈 사진과 비교하는 개인 기준 모델 실험 (11/05) | 효과 없음 ⇒ 미채택 |
 | `kpi_eye_accuracy.ipynb` | 김세호 | P0 | KPI 1️⃣ ML Kit · 폰 EAR · 서버 EAR · CNN 판정 정확도 비교 ⇒ 기준값 · 서버 확인 방식 결정 | 앱 · 서버 기준값 |
-| `kpi_voice_quiz.ipynb` | 장수연 | P1 | KPI 5️⃣ 음성 퀴즈 인식률 (실기기 기록 CSV ⇒ 유형 · 환경별 통과율) | 통과 기준 · 듣기 시간 |
 
 ### 2️⃣ PC 스크립트 · 기록
 
@@ -475,12 +474,13 @@ xychart-beta
 
 </details>
 
-## ℹ️ `kpi_voice_quiz.ipynb`
+## ℹ️ KPI 5️⃣ 음성 인식 (`stt_test_main.dart` · `stt_score.py`)
 > KPI 5️⃣ 음성 인식
 
 | 항목 | 내용 |
 | --- | --- |
 | 측정 | 팀원 5명 · 깨어 있는 상태 · 실기기 · 따라 말하기 · 덧셈 2유형 × 10회 · 조용한 곳 / 주행 소음 재생 |
+| 도구 | 앱 `sleep_detector_app/lib/tools/stt_test_main.dart` (실기기 측정 · CSV 기록) ⇒ 서버 `sleep_detector_api/tools/stt_score.py` (서버와 같은 코드로 채점) |
 | 입력 | 앱 STT 시험 도구 기록 CSV (문제 · 인식 글자 · 통과 · 걸린 시간) |
 | 분석 | 유형 · 환경별 통과율 ⇒ 통과 기준값 · 듣기 시간 결정 |
 | 목표 | 깨어 있는 사람 90% 이상 통과 |
