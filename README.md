@@ -443,7 +443,7 @@ xychart-beta horizontal
 ## ℹ️ 시작하기
 
 ```bash
-git clone [https://github.com/eunbipark0223-max/sleep_detector.git](https://github.com/eunbipark0223-max/sleep_detector.git)
+git clone https://github.com/eunbipark0223-max/sleep_detector.git
 
 # 서버
 cd sleep_detector/sleep_detector_api
@@ -451,7 +451,7 @@ py -3.11 -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt      # torch CPU 포함
 copy .env.example .env               # DB · SECRET_KEY · GEMINI_API_KEY · SMTP 등 입력
-python main.py                       # [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+python main.py                       # http://127.0.0.1:8000/docs
 
 # 앱
 cd ../sleep_detector_app
