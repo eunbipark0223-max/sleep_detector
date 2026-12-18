@@ -1,41 +1,31 @@
-<div align="center">
+# 🚚 AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 모바일 앱
 
-# AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 모바일 앱
+> **운전 중 거치대에 두고 쓰는 안드로이드 앱 · 전면 카메라 눈 상태 실시간 판정 ⇒ 졸음 의심 시 서버 확인 ⇒ 단계별 경고 · 음성 퀴즈 · 졸음쉼터 안내**
 
->운전 중 거치대에 두고 쓰는 안드로이드 앱<br/>
-전면 카메라 눈 상태 실시간 판정 ⇒ 졸음 의심 시 서버 확인 ⇒ 단계별 경고 · 음성 퀴즈 · 졸음쉼터 안내<br/>
+* **기술 스택**: ![Flutter](https://img.shields.io/badge/Flutter-3.44-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=02569B) ![Dart](https://img.shields.io/badge/Dart-3.12-555555?style=flat-square&logo=dart&logoColor=white&labelColor=0175C2) ![Android](https://img.shields.io/badge/Android-minSdk%2024-555555?style=flat-square&logo=android&logoColor=white&labelColor=3DDC84) ![ML Kit](https://img.shields.io/badge/ML%20Kit-Face%20Detection-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28) ![Kakao Map](https://img.shields.io/badge/Kakao-Map-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00)
+* **관련 문서**: [전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [노트북 README](../notebooks/README.md)
 
-![Flutter](https://img.shields.io/badge/Flutter-3.44-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=02569B)
-![Dart](https://img.shields.io/badge/Dart-3.12-555555?style=flat-square&logo=dart&logoColor=white&labelColor=0175C2)
-![Android](https://img.shields.io/badge/Android-minSdk%2024-555555?style=flat-square&logo=android&logoColor=white&labelColor=3DDC84)
-<br>
-![ML Kit](https://img.shields.io/badge/ML%20Kit-Face%20Detection-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4)
-![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28)
-![Kakao Map](https://img.shields.io/badge/Kakao-Map-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00)
+---
+# 화면 미리보기
 
-[전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [노트북 README](../notebooks/README.md)
+> **홈 · 운행 준비**
 
-</div>
+![홈](../docs/images/app_home.png)
 
-## ℹ️ 화면 미리보기
+> **단계별 경고**
 
-<div align="center">
+![단계별 경고](../docs/images/app_stage.png)
 
-**홈 · 운행 준비**<br/>
-<img src="../docs/images/app_home.png" width="90%" alt="홈" /><br/>
+> **휴식 · 리포트**
 
-**단계별 경고**<br/>
-<img src="../docs/images/app_stage.png" width="90%" alt="단계별 경고" /><br/>
+![휴식 · 리포트](../docs/images/app_rest.png)
 
-**휴식 · 리포트**<br/>
-<img src="../docs/images/app_rest.png" width="90%" alt="휴식 · 리포트" /><br/>
+> **기록 · 쉼터 · 도우미**
 
-**기록 · 쉼터 · 도우미**<br/>
-<img src="../docs/images/app_etc.png" width="90%" alt="기록 · 쉼터 · 도우미" />
+![기록 · 쉼터 · 도우미](../docs/images/app_etc.png)
 
-</div>
-
-## ℹ️ 실행 환경
+---
+# 실행 환경
 
 | 항목 | 내용 |
 | --- | --- |
@@ -49,7 +39,7 @@
 > ML Kit 얼굴 감지 · 음성 인식 (STT)은 에뮬레이터에서 부정확 ⇒ **실기기 시험 필수**<br/>
 > 팀원 모두 아이폰 사용 ⇒ 개발은 Windows + 안드로이드 에뮬레이터 · 시연은 안드로이드 폰 1대 (Flutter라 Mac · Xcode로 아이폰 빌드 가능)
 
-### 1️⃣ 실행 준비
+## 1️⃣ 실행 준비
 
 ```mermaid
 %%{init: {
@@ -77,7 +67,7 @@ flowchart LR
 | 패키지 이름 | `com.example.sleep_detector_app` (Firebase 등록 이름과 동일해야 함) |
 | SHA-1 등록 | Android Studio Gradle 탭 ⇒ `app` ⇒ `Tasks` ⇒ `android` ⇒ `signingReport` ⇒ SHA1 값 Firebase 등록 (구글 로그인용) |
 
-### 2️⃣ 설치 및 실행
+## 2️⃣ 설치 및 실행
 
 ```bash
 cd sleep_detector_app
@@ -94,7 +84,7 @@ dart run flutter_launcher_icons                              # 앱 아이콘 다
 | 실기기 + 같은 와이파이 PC 서버 | `http://(PC의 IP):8000` |
 | 배포 서버 (Railway) | `https://(배포 주소)` |
 
-### 3️⃣ 앱 권한
+## 3️⃣ 앱 권한
 
 | 권한 | 용도 | 안내 시점 |
 | -- | --- | --- |
@@ -106,9 +96,10 @@ dart run flutter_launcher_icons                              # 앱 아이콘 다
 
 > 개인정보 동의 = 회원가입 시 (얼굴 사진 · 위치 · 30일 보관 · AI에는 판정 숫자만) · MY 탭 「개인정보 처리방침」에서 다시 보기
 
-## ℹ️ 화면 구성
+---
+# 화면 구성
 
-### 1️⃣ 화면 흐름
+## 1️⃣ 화면 흐름
 
 ```mermaid
 %%{init: {
@@ -145,7 +136,7 @@ flowchart LR
 
 - 하단 탭: **홈 · 운행 기록 · 가까운 졸음쉼터 · 규정 도우미 · MY**
 
-### 2️⃣ 디자인
+## 2️⃣ 디자인
 
 | 항목 | 내용 |
 | --- | --- |
@@ -156,8 +147,7 @@ flowchart LR
 | 앱 아이콘 | 단계 표정 4개 · 스플래시 = 단계 얼굴 파도타기 + 스피너 |
 | 문장 | 문장 끝 마침표 없음 · 한글 단어 중간 줄바꿈 방지 |
 
-<details>
-<summary><b>📁디자인 토큰 (<code>design_tokens.dart</code> · <code>theme.dart</code>)</b></summary>
+### 디자인 토큰 (`design_tokens.dart` · `theme.dart`)
 
 | 구분 | 값 |
 | --- | --- |
@@ -173,10 +163,7 @@ flowchart LR
 | 그림자 | 버튼 = 아래로 2px 납작 · 카드 = 아래 8px 부드럽게 |
 | 움직임 | 150 · 300 · 400ms · 캐릭터 숨쉬기 2.4초 (긴급 0.9초) |
 
-</details>
-
-<details>
-<summary><b>📁 화면 목록 (<code>lib/screens/</code>)</b></summary>
+### 화면 목록 (`lib/screens/`)
 
 **시작 · 인증**
 
@@ -219,9 +206,8 @@ flowchart LR
 | 사용 가이드 · 개인정보 | `guide_screen.dart` · `privacy_screen.dart` | 앱 사용법 · 가입 동의문과 같은 처리방침 |
 | 사진 1장 테스트 | `upload_screen.dart` | 카메라 없이 사진으로 판정 시험 (시연 대비) |
 
-</details>
-
-## ℹ️ 운행 중 단계별 화면
+---
+# 운행 중 단계별 화면
 
 | 단계 | 화면 | 소리 · 음성 | 버튼 |
 | --- | --- | --- | --- |
@@ -229,8 +215,7 @@ flowchart LR
 | 🟠 2단계 휴식 권고 | 운행 화면 유지 (경고 화면 X) + 음성 퀴즈 | 경고음 + "OO님, 쉼터에서 쉬어 가세요." ⇒ 퀴즈 | 퀴즈 뒤 [쉼터 안내] · [정차했어요] |
 | 🔴 3단계 긴급 | 잠금 경고 화면 (`<` 표시 · 잠금 유지) | 10초마다 알람 + "OO님, 지금 바로 정차하세요." | [깨어 있어요] (10초) ⇒ 반복 멈춤 ⇒ [쉼터 안내] · [정차했어요] |
 
-<details>
-<summary><b>📁 단계 전환 세부 규칙</b></summary>
+## 단계 전환 세부 규칙
 
 - 2단계 퀴즈 중에도 판정 계속 ⇒ 졸음 확정이면 퀴즈를 닫고 바로 3단계
 - 퀴즈 2번 실패 ⇒ 운행 화면 단계도 바로 3단계
@@ -253,9 +238,8 @@ flowchart LR
 - 말투: 경고 (큰 글씨 · 음성) = 짧고 단호하게 · 그 밖의 안내 = -어요
 - 음성 = 큰 글씨와 같은 문장 (줄바꿈만 제거) ⇒ 기사가 어디서 보든 같은 말
 
-</details>
-
-## ℹ️ 눈 판정 (`services/eye_monitor.dart`)
+---
+# 눈 판정 (`services/eye_monitor.dart`)
 
 ```mermaid
 %%{init: {
@@ -295,7 +279,7 @@ flowchart LR
 - 판정은 **시간 기준** (1.5초 · 30초) ⇒ 폰마다 fps가 달라도 같은 기준
 - 평소: 30초마다 `POST /drive/ping` (사진 없음) · 졸음 의심: `POST /detect` (사진 1장 + 이유 · 수치 · 위치)
 
-### 1️⃣ 오경보 줄이는 장치
+## 1️⃣ 오경보 줄이는 장치
 
 | 장치 | 이유 | 효과 |
 | --- | --- | --- |
@@ -308,8 +292,7 @@ flowchart LR
 | 감긴 프레임 보관 후 전송 | 의심 확정 뒤 찍으면 이미 눈을 떴을 수 있음 | 서버 확인 정확도 유지 |
 | PERCLOS 재경고 30초 제한 | 같은 30초 구간으로 연속 의심 | 단시간 경고 반복 방지 |
 
-<details>
-<summary><b>📁 시연 폰 검증 · 경고 뒤에도 깨지 않을 때</b></summary>
+### 시연 폰 검증 · 경고 뒤에도 깨지 않을 때
 
 | 상황 | 결과 |
 | --- | --- |
@@ -327,9 +310,7 @@ flowchart LR
 | 고개 계속 숙임 | 10초 대기 · [고개를 들어 주세요] ⇒ 재전송 ⇒ 한 단계 위 |
 | 끝까지 깨지 않음 | 1단계 ⇒ 2단계 (음성 퀴즈) ⇒ 3단계 확정 |
 
-</details>
-
-### 2️⃣ ML Kit 확률을 쓰는 이유
+## 2️⃣ ML Kit 확률을 쓰는 이유
 
 | 방법 | 완전히 감음 | 반쯤 포함 |
 | --- | --- | --- |
@@ -355,8 +336,7 @@ xychart-beta
 - 폰 화면 속 눈 폭 약 17px ⇒ 폰 EAR은 완전히 감은 눈도 57.9% 놓침
 - 반쯤 감은 눈 = 서버 EAR · CNN으로 보완
 
-<details>
-<summary><b>📁 주요 설정값 (<code>lib/config.dart</code>)</b></summary>
+### 주요 설정값 (`lib/config.dart`)
 
 | 설정 | 값 | 설명 |
 | --- | --- | --- |
@@ -375,10 +355,7 @@ xychart-beta
 | `useContourEar` · `earClosed` · `minEyeWidthPx` | false · 0.2 · 20px | 폰 EAR (ML Kit 윤곽) 미사용 (KPI 1️⃣ 균형 71.1%) · 켜면 쓸 기준 · 최소 눈 폭 |
 | `baseUrl` | `http://10.0.2.2:8000` | 서버 주소 (`--dart-define=API_BASE_URL`로 변경) |
 
-</details>
-
-<details>
-<summary><b>📁 눈 판정 세부 동작</b></summary>
+### 눈 판정 세부 동작
 
 | 동작 | 내용 |
 | --- | --- |
@@ -394,9 +371,8 @@ xychart-beta
 | 반쯤 감은 눈 | 눈 뜬 상태면 10초마다 사진 1장 ⇒ 서버 EAR (출발 전 뜬 눈 × 0.85 미만 · 4번 중 3번) |
 | 모름 | 3초 이어지면 카메라 확인 신호 |
 
-</details>
-
-## ℹ️ 서버 통신
+---
+# 서버 통신
 
 | 상황 | 요청 | 내용 |
 | --- | --- | --- |
@@ -407,7 +383,8 @@ xychart-beta
 
 - 성능: 경고 지연 평균 **0.21초** (KPI 2️⃣) · 서버 전송량 **90% 감소** (KPI 6️⃣) ⇒ [전체 README](../README.md)
 
-## ℹ️ 음성 (TTS · STT)
+---
+# 음성 (TTS · STT)
 
 | 상황 | 음성 |
 | --- | --- |
@@ -421,8 +398,7 @@ xychart-beta
 - 새 경고 시 이전 음성 끊기 · 단계가 오를 때만 다시 말하기
 - 화면 큰 글자 · '들은 문장' = 소리를 놓쳤을 때 보조 (터치 불필요)
 
-<details>
-<summary><b>📁️ 음성 듣는 방식 (<code>voice_service.dart</code>)</b></summary>
+## 음성 듣는 방식 (`voice_service.dart`)
 
 | 항목 | 규칙 |
 | --- | --- |
@@ -435,13 +411,12 @@ xychart-beta
 | 채점 | 서버만 (앱 유사도 계산은 '그만 들을 때' 판단용) |
 | 기록 | 녹음 · 음성 파일 저장 X · 인식 글자만 |
 
-</details>
-
-## ℹ️ 코드 구성
+---
+# 코드 구성
 
 > 각 파일 맨 위 주석 = 담당 · 우선순위 · 하는 일 · 이름 약속 (다른 파일이 부르는 함수 이름 · JSON 칸 이름은 변경 금지)
 
-### 1️⃣ 서비스 (`lib/services/`)
+## 1️⃣ 서비스 (`lib/services/`)
 
 | 파일 (`lib/services/`) | 담당 | 주요 함수 · 내용 |
 | --- | --- | --- |
@@ -452,7 +427,7 @@ xychart-beta
 | `rest_area_service.dart` | 장수연 | `nearestRestAreas` (직선) · `nearestRestAreasByRoad` (직선 8곳 ⇒ 서버 도로 시간순) · 음성 안내 문장 |
 | `drive_log.dart` | 전지혜 | 운행 시작 · 종료 시각 폰 저장 · `groupDrives` (운행 시간 안 경고 묶기 · 기록 없는 예전 경고는 60분 간격으로 추정) |
 
-### 2️⃣ 담당별 화면
+## 2️⃣ 담당별 화면
 
 | 담당 | 화면 |
 | --- | --- |
@@ -461,8 +436,7 @@ xychart-beta
 | 장수연 | 가까운 졸음쉼터 지도 · 규정 도우미 채팅 |
 | 박은비 | 운행 리포트 · 경고 상세 · 단계 공통 틀 (`stage_layout`) · 연락처 입력 창 |
 
-<details>
-<summary><b>📁 모델 · 유틸 · 공통 파일 · 패키지</b></summary>
+### 모델 · 유틸 · 공통 파일 · 패키지
 
 | 파일 | 내용 |
 | --- | --- |
@@ -484,9 +458,8 @@ xychart-beta
 | 위치 · 지도 | `geolocator` · `geocoding` (주소) · `webview_flutter` (카카오맵) · `url_launcher` (길찾기) |
 | 기타 | `wakelock_plus` (화면 켜 두기) · `permission_handler` · `image_picker` · `flutter_launcher_icons` (개발용) |
 
-</details>
-
-## ℹ️ 도구 · 문제 해결
+---
+# 도구 · 문제 해결
 
 | 시험용 도구 (`lib/tools/`) | 용도 | 담당 브랜치 |
 | --- | --- | --- |
@@ -501,8 +474,7 @@ flutter run -t lib/tools/eye_live_main.dart
 flutter test
 ```
 
-<details>
-<summary><b>📁 자주 나는 오류</b></summary>
+## 자주 나는 오류
 
 | 오류 | 원인 · 해결 |
 | --- | --- |
@@ -513,8 +485,6 @@ flutter test
 | 음성 퀴즈 인식 실패 | 마이크 권한 · 실기기 사용 · 인식 엔진 · 인터넷 확인 |
 | 띠링을 "다시 말하라"로 오해 | 안드로이드가 내는 소리 ⇒ 화면에 "말씀해 주세요" 크게 안내 |
 
-</details>
-
 **남은 한계**
 
 - 앱이 화면에 떠 있을 때만 감지 (앱 밖 감지는 시험 후 제외 · 11/26)
@@ -523,7 +493,8 @@ flutter test
 - 고개는 그대로 두고 눈만 내리까는 졸음 감지 어려움
 - 주행 소음 속 STT 인식률 67% (목표 90% 미달 · 조용한 곳 95%)
 
-## ℹ️ 폴더 구조
+---
+# 폴더 구조
 
 ```txt
 lib/
