@@ -2,7 +2,6 @@
 
 > **서버 2차 확인용 CNN 학습 · 미세조정 · 검증 · 실험 기록 · KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터**
 
-* **기술 스택**: ![Colab](https://img.shields.io/badge/Colab-T4%20GPU-555555?style=flat-square&logo=googlecolab&logoColor=white&labelColor=F9AB00) ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7) ![Weights & Biases](https://img.shields.io/badge/W%26B-eye--cnn-555555?style=flat-square&logo=weightsandbiases&logoColor=black&labelColor=FFBE00) ![AI-Hub](https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&logo=google&logoColor=white&labelColor=1E40AF)
 * **관련 문서**: [전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [앱 README](../sleep_detector_app/README.md)
 
 ---
