@@ -2,7 +2,6 @@
 
 > **운전 중 거치대에 두고 쓰는 안드로이드 앱 · 전면 카메라 눈 상태 실시간 판정 ⇒ 졸음 의심 시 서버 확인 ⇒ 단계별 경고 · 음성 퀴즈 · 졸음쉼터 안내**
 
-* **기술 스택**: ![Flutter](https://img.shields.io/badge/Flutter-3.44-555555?style=flat-square&logo=flutter&logoColor=white&labelColor=02569B) ![Dart](https://img.shields.io/badge/Dart-3.12-555555?style=flat-square&logo=dart&logoColor=white&labelColor=0175C2) ![Android](https://img.shields.io/badge/Android-minSdk%2024-555555?style=flat-square&logo=android&logoColor=white&labelColor=3DDC84) ![ML Kit](https://img.shields.io/badge/ML%20Kit-Face%20Detection-555555?style=flat-square&logo=google&logoColor=white&labelColor=4285F4) ![Firebase](https://img.shields.io/badge/Firebase-Auth-555555?style=flat-square&logo=firebase&logoColor=black&labelColor=FFCA28) ![Kakao Map](https://img.shields.io/badge/Kakao-Map-555555?style=flat-square&logo=kakao&logoColor=black&labelColor=FFCD00)
 * **관련 문서**: [전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [노트북 README](../notebooks/README.md)
 
 ---
