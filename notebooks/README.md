@@ -1,22 +1,11 @@
-<div align="center">
+# 🚚 AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 AI 모델 학습
 
-# AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 AI 모델 학습
+> **서버 2차 확인용 CNN 학습 · 미세조정 · 검증 · 실험 기록 · KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터**
 
->서버 2차 확인용 CNN 학습 · 미세조정 · 검증 · 실험 기록<br/>
-KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터<br/>
+* **관련 문서**: [전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [앱 README](../sleep_detector_app/README.md)
 
-![Colab](https://img.shields.io/badge/Colab-T4%20GPU-555555?style=flat-square&logo=googlecolab&logoColor=white&labelColor=F9AB00)
-![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&logo=pytorch&logoColor=white&labelColor=EE4C2C)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&logo=google&logoColor=white&labelColor=0097A7)
-<br>
-![Weights & Biases](https://img.shields.io/badge/W%26B-eye--cnn-555555?style=flat-square&logo=weightsandbiases&logoColor=black&labelColor=FFBE00)
-![AI-Hub](https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&logo=google&logoColor=white&labelColor=1E40AF)
-
-[전체 README](../README.md) · [서버 README](../sleep_detector_api/README.md) · [앱 README](../sleep_detector_app/README.md)
-
-</div>
-
-## ℹ️ 결과 정리
+---
+# 결과 정리
 
 | 항목 | 결과 |
 | --- | --- |
@@ -26,7 +15,8 @@ KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hu
 | 처음 보는 데이터 (AI-Hub 디스플레이 시청자 시선 및 안구 움직임 영상) | 감은 눈 261/261 · CNN 균형 97.3% |
 | 검증 | 학습 · 시험 같은 사람 0명 · 라벨 섞기 49.2% (누수 없음) · 노트북 vs 서버 458/458 일치 |
 
-## ℹ️ 실행 환경
+---
+# 실행 환경
 
 | 구분 | 환경 | 용도 |
 | --- | --- | --- |
@@ -55,9 +45,10 @@ flowchart LR
 > 전처리 = 서버와 같은 파일 `sleep_detector_api/services/eye_preprocess.py` (`crop_eye` · `prep_eye`) ⇒ Colab `/content`에 업로드 후 사용 (저장소 비공개 시기 · git clone 대신)<br/>
 > 학습 · 서버 전처리 동일 ⇒ 노트북 vs 실제 서버 결과 458 / 458 일치
 
-## ℹ️ 파일 구성
+---
+# 파일 구성
 
-### 1️⃣ 노트북 (Colab)
+## 1️⃣ 노트북 (Colab)
 
 | 노트북 (Colab) | 담당 | 우선 | 내용 | 결과물 |
 | --- | --- | --- | --- | --- |
@@ -65,7 +56,7 @@ flowchart LR
 | `eye_personal.ipynb` | 장수연 | — | 내 뜬 눈 · 감은 눈 사진과 비교하는 개인 기준 모델 실험 (11/05) | 효과 없음 ⇒ 미채택 |
 | `kpi_eye_accuracy.ipynb` | 김세호 | P0 | KPI 1️⃣ ML Kit · 폰 EAR · 서버 EAR · CNN 판정 정확도 비교 ⇒ 기준값 · 서버 확인 방식 결정 | 앱 · 서버 기준값 |
 
-### 2️⃣ PC 스크립트 · 기록
+## 2️⃣ PC 스크립트 · 기록
 
 | PC 스크립트 · 기록 | 담당 | 내용 |
 | --- | --- | --- |
@@ -75,9 +66,10 @@ flowchart LR
 | `rest_areas_json.py` | 장수연 | 공공데이터포털 「전국졸음쉼터표준데이터」 CSV ⇒ 앱 `assets/rest_areas.json` |
 | `new_test_rules.md` | 장수연 | 새 시험지 규칙 (결과 보기 전 커밋) · 11/07 최종 시험 결과 |
 
-## ℹ️ 데이터 준비 (PC)
+---
+# 데이터 준비 (PC)
 
-### 1️⃣ `aihub_crop.py`
+## 1️⃣ `aihub_crop.py`
 > AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상
 
 | 항목 | 내용 |
@@ -95,7 +87,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub_crop.py crop
 # ⇒ D:\aihub173\eye_npz\ 폴더를 드라이브 sleep_detector/aihub_eye/ 에 업로드
 ```
 
-### 2️⃣ `aihub548.py`
+## 2️⃣ `aihub548.py`
 > AI-Hub 안구 움직임 영상 데이터 · 서버 판정 시험
 
 | 항목 | 내용 |
@@ -112,8 +104,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop
 sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 ```
 
-<details>
-<summary><b>📁<code>aihub548.py</code> 하위 명령 전체</b></summary>
+### `aihub548.py` 하위 명령 전체
 
 | 하위 명령 | 용도 |
 | --- | --- |
@@ -127,9 +118,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 | `pick` · `final` · `safety` · `compare` | 팀 확정 규칙대로 후보 고르기 · 151명 최종 · 팀 사진 안전 확인 · 새 시험지 비교 |
 | `wandb` | 결과 숫자 · 묶음 표만 W&B 기록 (`set PYTHONUTF8=1` 필요) |
 
-</details>
-
-### 3️⃣ `rest_areas_json.py` — 졸음쉼터 지도
+## 3️⃣ `rest_areas_json.py` — 졸음쉼터 지도
 
 | 항목 | 내용 |
 | --- | --- |
@@ -143,10 +132,12 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 python notebooks\rest_areas_json.py <내려받은 CSV 경로>
 ```
 
-## ℹ️ `eye_cnn.ipynb`
+---
+# `eye_cnn.ipynb`
+
 > CNN 학습
 
-### 1️⃣ 사용 데이터
+## 1️⃣ 사용 데이터
 
 | 데이터 | 내용 | 사용 단계 |
 | --- | --- | --- |
@@ -157,7 +148,7 @@ python notebooks\rest_areas_json.py <내려받은 CSV 경로>
 | AI-Hub 디스플레이 시청자 시선 및 안구 움직임 영상 | 한국인 · 디스플레이 시청 컬러 영상 | 마지막 시험 (1번만) |
 | CEW | 외국인 인터넷 얼굴 사진 2,423장 | 원인 확인만 (판단 미사용) |
 
-### 2️⃣ 단계별 결과
+## 2️⃣ 단계별 결과
 
 | 모델 | MRL Eye Dataset test | AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 (한국인 운전자) | 팀 사진 (KPI 1️⃣) | AI-Hub 안구 움직임 영상 데이터 Validation 151명 |
 | --- | --- | --- | --- | --- |
@@ -184,8 +175,7 @@ xychart-beta
 - 지표 = 균형 정확도 (감음 재현율 + 뜸 재현율) ÷ 2
 - 카메라에 맞춘 모델 선택: 폰 컬러 카메라 = `eye_cnn_548.pt` · 적외선 카메라 = `eye_cnn_aihub.pt`
 
-<details>
-<summary><b>📁실험 항목 구성</b></summary>
+### 실험 항목 구성
 
 | 항목 | 내용 | 실행 |
 | --- | --- | --- |
@@ -203,10 +193,7 @@ xychart-beta
 | 세로 누르기 실험 | `vscale` 설정 5개 × MRL Eye Dataset ⇒ AI-Hub 졸음운전 ⇒ AI-Hub 안구 움직임 재학습 | Colab + PC |
 | 반쯤 감은 눈 학습 | `half1` · `half05` · `focal` · `cw65` · `res96` | Colab + PC |
 
-</details>
-
-<details>
-<summary><b>📁 전처리 · 학습 설정</b></summary>
+### 전처리 · 학습 설정
 
 | 단계 | 서버 (폰 얼굴 사진) | 학습 (눈 사진) |
 | --- | --- | --- |
@@ -223,10 +210,7 @@ xychart-beta
 | 저장 형식 | torchvision 이름 그대로 `state_dict` · 44.8MB · `weights_only=True` 로딩 확인 |
 | 속도 | CPU 눈 1개 약 5ms (개발 PC) \~ 13ms (Colab) |
 
-</details>
-
-<details>
-<summary><b>📁 단계별 학습 상세</b></summary>
+### 단계별 학습 상세
 
 **MRL Eye Dataset 학습**
 
@@ -262,10 +246,7 @@ xychart-beta
 - 컬러 시험 결과: 컬러 감은 눈을 59.5%만 감음 판정 (균형 79.7%) ⇒ 기준 90% 미만 ⇒ 추가 학습
 - 반쯤 감은 눈 = 학습 제외 (11/03 결정)
 
-</details>
-
-<details>
-<summary><b>📁후보 비교 · 마지막 시험</b></summary>
+### 후보 비교 · 마지막 시험
 
 | 모델 | 151명 균형 | 151명 감은 눈 취소 | 151명 뜬 눈 오경보 | 졸음운전 영상 적외선 | CPU ms |
 | --- | --- | --- | --- | --- | --- |
@@ -294,10 +275,7 @@ xychart-beta
 - 오경보 대부분 = EAR (화면을 눈만 내려 보면 눈꺼풀이 내려와 EAR 감소) · 고개 각도로는 구분 불가 (11/07 확인)
 - 사람 · 기기별 차이 큼: 152번 69.6% · 155번 6.8% / 차량 LCD 63.2% · 노트북 49.5% · 태블릿 10.2%
 
-</details>
-
-<details>
-<summary><b>📁 누수 · 원인 점검 · 팀 사진 조건별 결과</b></summary>
+### 누수 · 원인 점검 · 팀 사진 조건별 결과
 
 | 점검 | 결과 |
 | --- | --- |
@@ -324,9 +302,7 @@ xychart-beta
 - 선글라스 = 폰 ML Kit가 뜬 눈 0/10 의심 ⇒ 서버까지 안 감 · 감은 눈은 폰이 2/10만 의심 ⇒ 실제 한계는 놓침 쪽
 - CNN 개인 기준: 운행 전 뜬 눈 CNN 최대 0.000 \~ 0.005 ⇒ 기준을 낮춘 것과 같음 ⇒ 고정 0.4 유지
 
-</details>
-
-### 3️⃣ 추가 실험 · 최종 시험
+## 3️⃣ 추가 실험 · 최종 시험
 
 | 실험 | 내용 | 결과 |
 | --- | --- | --- |
@@ -338,8 +314,7 @@ xychart-beta
 - 같은 모델도 시드에 따라 한국인 감음 재현율 79 \~ 92% ⇒ 시드 0 / 1 모두 통과한 후보만 인정
 - fold 간 표준편차 0.007 \~ 0.011 ⇒ 1%p 안쪽 차이는 사람이 바뀌면 뒤집힐 수 있는 크기
 
-<details>
-<summary><b>📁 고르기 결과 (안구 움직임 영상 데이터 학습용 val 115명)</b></summary>
+### 고르기 결과 (안구 움직임 영상 데이터 학습용 val 115명)
 
 **세로 누르기**
 
@@ -372,10 +347,7 @@ xychart-beta
 - 같은 오경보 (3%) 비교: 반쯤 학습 쪽이 5 \~ 7%p 낮음
 - `half1` 적외선 하락 (MRL Eye Dataset test 65.7% · AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 test 81.2%)
 
-</details>
-
-<details>
-<summary><b>📁 최종 시험 상세 (<code>new_test_rules.md</code>)</b></summary>
+### 최종 시험 상세 (`new_test_rules.md`)
 
 **시험지**
 
@@ -410,9 +382,9 @@ xychart-beta
 | 서버 재확인 사진 1장 ⇒ 3장 (팀 영상 58묶음) | `eye_cnn_548`: 감은 눈 취소 0 ⇒ 0 · 뜬 눈 오경보 1.7 ⇒ 0% · 반쯤 취소 33.3 ⇒ 31.6% (조금 감소) · 연기한 눈이라 효과 작게 나옴 |
 | 디스플레이 시청자 시선 및 안구 움직임 영상 아래 보기 때 EAR 조건 빼기 | 15° 이상 숙인 뜬 눈 11장뿐 ⇒ 오경보 333/795 그대로 · 원인은 고개가 아니라 눈만 내려 보기 |
 
-</details>
+---
+# `eye_personal.ipynb`
 
-## ℹ️ `eye_personal.ipynb`
 > 개인 기준 실험
 
 | 항목 | 내용 |
@@ -424,7 +396,9 @@ xychart-beta
 | 판정 규칙 | `open_closed`가 오경보 3%에서 `none`보다 2%p 넘게 낮을 때만 효과 있음 (결과 전 확정) |
 | 결과 | `none` 21.8% vs `open_closed` 24.1% (오히려 +2.3%p) ⇒ **효과 없음 · 미채택** |
 
-## ℹ️ `kpi_eye_accuracy.ipynb`
+---
+# `kpi_eye_accuracy.ipynb`
+
 > KPI 1️⃣ 눈 판정 정확도
 
 | 방법 | 완전히 감음 균형 | 반쯤 포함 균형 | 반쯤 포함 놓친 비율 |
@@ -445,8 +419,7 @@ xychart-beta
 
 > 앱 = ML Kit 확률 0.4 · 서버 = EAR 0.23 + CNN (AI-Hub 안구 움직임 영상 데이터) 이중 확인 (둘 다 확실히 뜸일 때만 취소)
 
-<details>
-<summary><b>📁 측정 설계 · 노트북 구간</b></summary>
+## 측정 설계 · 노트북 구간
 
 | 항목 | 내용 |
 | --- | --- |
@@ -472,9 +445,9 @@ xychart-beta
 | 9 \~ 10 | config 결정값 정리 · 조건 사진 (마스크 · 선글라스 · 고개) |
 | 11 | W&B 기록 (`eye-kpi1`) |
 
-</details>
+---
+# KPI 5️⃣ 음성 인식 (`stt_test_main.dart` · `stt_score.py`)
 
-## ℹ️ KPI 5️⃣ 음성 인식 (`stt_test_main.dart` · `stt_score.py`)
 > KPI 5️⃣ 음성 인식
 
 | 항목 | 내용 |
@@ -487,7 +460,8 @@ xychart-beta
 | 결과 | 조용한 곳 **95%** · 주행 소음 64 ⇒ 66 ⇒ **67%** (목표 미달) |
 | 반영 | 유사도 기준 0.8 ⇒ 0.7 · 듣기 7 ⇒ 10초 · 오류 시 다시 듣기 · 덧셈 제외 (따라 말하기만) |
 
-## ℹ️ 실험 · 업로드 규칙
+---
+# 실험 · 업로드 규칙
 
 | 데이터 | 역할 |
 | --- | --- |
